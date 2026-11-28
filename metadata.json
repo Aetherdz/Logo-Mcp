@@ -1,0 +1,6 @@
+{
+  "name": "Logos Apps MCP",
+  "description": "Token-optimized Model Context Protocol (MCP) server and npx package for the 15,019-logo ln-dev7/logos-apps repository, built for Claude Code, OpenCode, and AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

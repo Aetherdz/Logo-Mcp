@@ -19,3 +19,105 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Subtle Swiss architectural dot matrix for focal canvas depth */
+.architectural-dot-grid {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Luminous editorial atmospheric wash for the Hero opening section */
+.hero-luminous-mesh {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.095) 0%, rgba(79, 70, 229, 0) 44%),
+    radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.085) 0%, rgba(14, 165, 233, 0) 42%),
+    radial-gradient(circle at 62% 88%, rgba(16, 185, 129, 0.075) 0%, rgba(16, 185, 129, 0) 44%);
+}
+
+/* Compositor-only infinite horizontal showcase marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-edge-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+/* Compositor-only MCP token pipeline beam animation */
+@keyframes pipeline-beam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+.pipeline-beam {
+  will-change: transform, opacity;
+  animation: pipeline-beam 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Compositor-only skeleton shimmer (transform only — zero layout repaint) */
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #f4f4f5;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: skeleton-shimmer 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after,
+  .marquee-track,
+  .pipeline-beam {
+    animation: none;
+  }
+}

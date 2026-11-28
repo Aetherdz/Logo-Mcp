@@ -128,7 +128,7 @@ export const MCP_RESOURCES = [
   {
     uri: 'logos://stats',
     name: 'Catalog Statistics',
-    description: 'Exact catalog totals for ln-dev7/logos-apps.',
+    description: 'Exact catalog totals for logos-apps-mcp (15,019 SVG logos).',
     mimeType: 'application/json',
   },
 ] as const;
@@ -351,7 +351,7 @@ async function executeToolCall(
           totalCount: c.count,
           iconCount: c.icons,
           wordmarkCount: c.wordmarks,
-          browseUrl: `https://github.com/ln-dev7/logos-apps/blob/master/categories/${c.key}.md`,
+          browseUrl: `/api/logos?category=${c.key}`,
         })),
       },
       null,

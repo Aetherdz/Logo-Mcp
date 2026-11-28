@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, Play } from 'lucide-react';
+import { Check, Copy, Play, Terminal } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { beginLoadingTask } from '@/lib/loading-progress';
 
 type PlaygroundTool =
   | 'search_logos'
@@ -39,7 +41,6 @@ const TOOL_TABS: Array<{ id: PlaygroundTool; label: string; summary: string }> =
 export default function McpPlayground() {
   const [tool, setTool] = useState<PlaygroundTool>('search_logos');
 
-  // Tool parameters
   const [query, setQuery] = useState('claude');
   const [searchCat, setSearchCat] = useState('');
   const [searchLimit, setSearchLimit] = useState(8);
@@ -54,6 +55,7 @@ export default function McpPlayground() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<McpCallResult | null>(null);
   const [copiedRes, setCopiedRes] = useState(false);
+  const [copiedCurl, setCopiedCurl] = useState(false);
 
   const buildPayload = useCallback((): Record<string, unknown> => {
     if (tool === 'tools_list') {
@@ -82,7 +84,9 @@ export default function McpPlayground() {
         slug: slug.trim() || 'github',
         mode: logoMode,
       };
-      if (logoMode === 'save') args.savePath = savePath.trim() || `public/logos/${slug.trim() || 'github'}.svg`;
+      if (logoMode === 'save') {
+        args.savePath = savePath.trim() || `public/logos/${slug.trim() || 'github'}.svg`;
+      }
       return {
         jsonrpc: '2.0',
         id: 1,
@@ -123,6 +127,7 @@ export default function McpPlayground() {
       setRunning(true);
       setError(null);
       const started = performance.now();
+      const finishLoading = beginLoadingTask();
       try {
         const res = await fetch('/api/mcp?metrics=1', {
           method: 'POST',
@@ -148,15 +153,16 @@ export default function McpPlayground() {
       } catch {
         setError('Could not reach /api/mcp. Check that the server is running.');
       } finally {
+        finishLoading();
         setRunning(false);
       }
     },
     [buildPayload]
   );
 
-  // Run one initial live call on mount so the console shows real output immediately
   useEffect(() => {
     let active = true;
+    const finishLoading = beginLoadingTask();
     const initialPayload = {
       jsonrpc: '2.0',
       id: 1,
@@ -185,9 +191,13 @@ export default function McpPlayground() {
           latencyMs: Math.max(1, Math.round(performance.now() - started)),
         });
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        finishLoading();
+      });
     return () => {
       active = false;
+      finishLoading();
     };
   }, []);
 
@@ -202,14 +212,42 @@ export default function McpPlayground() {
     }
   };
 
+  const handleCopyCurl = async () => {
+    try {
+      const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
+      const body = JSON.stringify(buildPayload());
+      const curl = `curl -s -X POST "${origin}/api/mcp?metrics=1" -H "Content-Type: application/json" -d '${body}'`;
+      await navigator.clipboard.writeText(curl);
+      setCopiedCurl(true);
+      setTimeout(() => setCopiedCurl(false), 1600);
+    } catch {
+      setCopiedCurl(false);
+    }
+  };
+
   return (
     <section id="playground" className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA]">
-      <div className="max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+        {/* Architectural corner crosshairs */}
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none select-none absolute -bottom-2.5 -left-[5px] font-mono text-xs text-zinc-300 leading-none"
+        >
+          +
+        </span>
+        <span
+          aria-hidden="true"
+          className="hidden sm:block pointer-events-none select-none absolute -bottom-2.5 -right-[5px] font-mono text-xs text-zinc-300 leading-none"
+        >
+          +
+        </span>
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-zinc-200">
           <div>
-            <p className="text-xs font-mono text-zinc-500 mb-2">03. Live MCP Console</p>
+            <p className="text-xs font-mono font-medium text-indigo-600 mb-2">03. Live MCP Console</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
-              Execute real JSON-RPC 2.0 calls against <code className="font-mono text-xl sm:text-2xl text-indigo-600">/api/mcp</code>
+              Execute real JSON-RPC 2.0 calls against{' '}
+              <code className="font-mono text-xl sm:text-2xl text-indigo-600">/api/mcp</code>
             </h2>
             <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
               Test every tool live and inspect the exact wire response alongside measured token savings versus a naive JSON/XML MCP server.
@@ -219,34 +257,44 @@ export default function McpPlayground() {
             href="/api/mcp"
             target="_blank"
             rel="noreferrer"
-            className="text-xs font-mono text-zinc-600 hover:text-zinc-950 underline underline-offset-4 whitespace-nowrap shrink-0"
+            className="text-xs font-mono text-indigo-700 hover:text-indigo-900 underline underline-offset-4 whitespace-nowrap shrink-0"
           >
             GET /api/mcp metadata
           </a>
         </div>
 
-        {/* Tool Selector Bar */}
+        {/* Tool Selector Bar with Spring Active Indicator */}
         <div className="mt-8 flex flex-wrap gap-1.5" role="tablist" aria-label="MCP tools">
-          {TOOL_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tool === t.id}
-              onClick={() => setTool(t.id)}
-              className={`px-3.5 py-2 text-xs font-mono font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
-                tool === t.id
-                  ? 'bg-zinc-950 text-white border-zinc-950'
-                  : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+          {TOOL_TABS.map((t) => {
+            const active = tool === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTool(t.id)}
+                className={`relative px-3.5 py-2 text-xs font-mono font-medium rounded-md border transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'text-white border-indigo-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_6px_rgba(79,70,229,0.22)]'
+                    : 'bg-white text-zinc-700 border-zinc-200 hover:border-indigo-300 hover:text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.03)]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="playgroundToolTab"
+                    transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                    className="absolute inset-0 bg-indigo-600 rounded-[5px]"
+                  />
+                )}
+                <span className="relative z-10">{t.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Console Split Grid */}
-        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 border border-zinc-200 rounded-lg overflow-hidden bg-white">
+        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 border border-zinc-200 rounded-lg overflow-hidden bg-white shadow-[0_2px_10px_rgba(9,9,11,0.04)]">
           {/* Left 5 cols: Parameter Form + Request Preview */}
           <form
             onSubmit={(e) => {
@@ -256,11 +304,31 @@ export default function McpPlayground() {
             className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-zinc-200 flex flex-col justify-between gap-6"
           >
             <div className="space-y-4">
-              <div>
-                <p className="font-mono text-sm font-semibold text-zinc-950">{tool}</p>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  {TOOL_TABS.find((t) => t.id === tool)?.summary}
-                </p>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-mono text-sm font-semibold text-zinc-950">{tool}</p>
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    {TOOL_TABS.find((t) => t.id === tool)?.summary}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyCurl}
+                  aria-label="Copy curl command for this MCP call"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.03)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
+                >
+                  {copiedCurl ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+                      <span className="text-emerald-700">cURL</span>
+                    </>
+                  ) : (
+                    <>
+                      <Terminal className="w-3 h-3" aria-hidden="true" />
+                      <span>Copy cURL</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               {tool === 'search_logos' && (
@@ -275,8 +343,40 @@ export default function McpPlayground() {
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="e.g. claude, stripe, postgres"
-                      className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600 transition-colors"
                     />
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] text-zinc-500">Try:</span>
+                      {['claude', 'stripe', 'postgres', 'vercel'].map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => {
+                            setQuery(preset);
+                            runCall({
+                              jsonrpc: '2.0',
+                              id: 1,
+                              method: 'tools/call',
+                              params: {
+                                name: 'search_logos',
+                                arguments: {
+                                  query: preset,
+                                  limit: searchLimit,
+                                  ...(searchCat.trim() ? { category: searchCat.trim() } : {}),
+                                },
+                              },
+                            });
+                          }}
+                          className={`px-2 py-0.5 text-[11px] font-mono rounded border transition-colors ${
+                            query === preset
+                              ? 'border-indigo-300 bg-indigo-50 text-indigo-700 font-medium'
+                              : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-indigo-300 hover:text-indigo-700'
+                          }`}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -440,7 +540,7 @@ export default function McpPlayground() {
             <button
               type="submit"
               disabled={running}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 disabled:opacity-60 rounded-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.24),0_2px_8px_0_rgba(79,70,229,0.32)] transition-all duration-150 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
               <Play className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{running ? 'Executing MCP Call…' : 'Run MCP Tool Call'}</span>
@@ -448,23 +548,22 @@ export default function McpPlayground() {
           </form>
 
           {/* Right 7 cols: Live Output + Measured Token Bar */}
-          <div className="lg:col-span-7 flex flex-col bg-zinc-950 text-zinc-100">
-            {/* Live Token Telemetry Strip */}
-            <div className="px-5 py-4 border-b border-zinc-800 grid grid-cols-3 gap-4 font-mono tabular-nums">
+          <div className="lg:col-span-7 flex flex-col bg-[#0B1120] text-slate-100">
+            <div className="px-5 py-4 border-b border-slate-800 grid grid-cols-3 gap-4 font-mono tabular-nums">
               <div>
-                <p className="text-[11px] text-zinc-400">Tokens Used</p>
-                <p className="text-lg font-semibold text-white mt-0.5">
+                <p className="text-[11px] text-slate-400">Tokens Used</p>
+                <p className="text-lg font-semibold text-sky-300 mt-0.5">
                   {result?.tokens ? result.tokens.optimizedTokens.toLocaleString() : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] text-zinc-400">Naive Equivalent</p>
-                <p className="text-lg font-semibold text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-slate-400">Naive Equivalent</p>
+                <p className="text-lg font-semibold text-slate-400 mt-0.5">
                   {result?.tokens ? result.tokens.naiveTokens.toLocaleString() : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] text-zinc-400">Context Saved</p>
+                <p className="text-[11px] text-slate-400">Context Saved</p>
                 <p className="text-lg font-semibold text-emerald-400 mt-0.5">
                   {result?.tokens ? `${result.tokens.savedPercent}%` : '—'}
                 </p>
@@ -472,9 +571,9 @@ export default function McpPlayground() {
             </div>
 
             {result?.tokens && (
-              <div className="px-5 py-2.5 border-b border-zinc-800/80 bg-zinc-900/60 flex items-center justify-between gap-3 text-xs text-zinc-300">
+              <div className="px-5 py-2.5 border-b border-slate-800/80 bg-slate-900/70 flex items-center justify-between gap-3 text-xs text-slate-300">
                 <span className="truncate">{result.tokens.strategy}</span>
-                <span className="font-mono text-zinc-400 shrink-0 tabular-nums">
+                <span className="font-mono text-emerald-400/90 shrink-0 tabular-nums">
                   {result.latencyMs}ms
                 </span>
               </div>
@@ -482,19 +581,19 @@ export default function McpPlayground() {
 
             <div className="p-5 flex-1 flex flex-col min-h-[300px]">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-zinc-400">
+                <span className="font-mono text-xs text-sky-300/80">
                   MCP Tool Response (content[0].text)
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyOutput}
                   disabled={!result}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 disabled:opacity-40 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded border border-slate-700 bg-slate-900 text-slate-200 hover:text-white hover:border-slate-500 disabled:opacity-40 transition-all duration-150 active:scale-[0.97]"
                 >
                   {copiedRes ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-400" />
-                      <span>Copied</span>
+                      <span className="text-emerald-400">Copied</span>
                     </>
                   ) : (
                     <>
@@ -508,9 +607,18 @@ export default function McpPlayground() {
               {error ? (
                 <p className="text-sm text-rose-400 font-mono">{error}</p>
               ) : (
-                <pre className="flex-1 font-mono text-xs leading-relaxed text-zinc-100 overflow-auto max-h-[360px] whitespace-pre-wrap break-all">
-                  <code>{result ? result.outputText : 'Run a tool call to inspect output.'}</code>
-                </pre>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.pre
+                    key={result ? `${result.outputText.slice(0, 48)}-${result.latencyMs}` : 'empty'}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="flex-1 font-mono text-xs leading-relaxed text-slate-100 overflow-auto max-h-[360px] whitespace-pre-wrap break-all"
+                  >
+                    <code>{result ? result.outputText : 'Run a tool call to inspect output.'}</code>
+                  </motion.pre>
+                </AnimatePresence>
               )}
             </div>
           </div>

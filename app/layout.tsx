@@ -4,6 +4,13 @@ import {
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from 'next/font/google';
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  resolveProjectRepoUrl,
+  resolveSiteUrl,
+} from '@/lib/seo';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -27,21 +34,60 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
+const siteUrl = resolveSiteUrl();
+const projectRepoUrl = resolveProjectRepoUrl();
+
 export const metadata: Metadata = {
-  title: 'Logos Apps MCP — Token-Optimized MCP Server for 15,019 SVG Logos',
-  description:
-    'Token-optimized Model Context Protocol (MCP) server and npx package for the 15,019-logo ln-dev7/logos-apps repository, built for Claude Code, OpenCode, and AI agents.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: 'technology',
+  keywords: [
+    'Model Context Protocol',
+    'MCP server',
+    'logos-apps-mcp',
+    'SVG logos MCP',
+    'Claude Code MCP',
+    'OpenCode MCP',
+    'Cursor MCP',
+    'npx MCP server',
+    'token-optimized MCP',
+    'brand SVG icons API',
+    'AI agent developer tools',
+  ],
+  authors: [{ name: SITE_NAME, url: projectRepoUrl ?? siteUrl }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
-    title: 'Logos Apps MCP — Token-Optimized MCP Server for 15,019 SVG Logos',
-    description:
-      'Connect 15,019 clean SVG app and brand logos to Claude Code and OpenCode with up to 94% lower token usage.',
     type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Logos Apps MCP — Token-Optimized MCP Server for 15,019 SVG Logos',
-    description:
-      'Connect 15,019 clean SVG app and brand logos to Claude Code and OpenCode with up to 94% lower token usage.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

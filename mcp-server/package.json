@@ -1,7 +1,7 @@
 {
   "name": "logos-apps-mcp",
   "version": "1.0.0",
-  "description": "Token-optimized MCP server for 15,019 clean SVG logos from ln-dev7/logos-apps. Built for Claude Code, OpenCode, and AI coding agents.",
+  "description": "Token-optimized MCP server for 15,019 clean SVG logos. Built for Claude Code, OpenCode, and AI coding agents.",
   "license": "MIT",
   "type": "module",
   "main": "./src/engine.mjs",
@@ -30,7 +30,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ln-dev7/logos-apps.git"
+    "url": "https://github.com/<your-username>/logos-apps-mcp.git"
   },
   "scripts": {
     "start": "node ./bin/logos-apps-mcp.mjs",

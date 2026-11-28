@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Check, Copy, Download, ExternalLink, X } from 'lucide-react';
+import { beginLoadingTask } from '@/lib/loading-progress';
 
 interface LogoDetail {
   slug: string;
@@ -51,6 +52,7 @@ export default function LogoInspectorModal({
   useEffect(() => {
     if (!slug) return;
     let active = true;
+    const finishLoading = beginLoadingTask();
     fetch(`/api/logo/${encodeURIComponent(slug)}?format=json`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load logo metadata');
@@ -66,9 +68,12 @@ export default function LogoInspectorModal({
         if (active) {
           setErrorState({
             slug,
-            message: 'Could not load SVG details from upstream repository.',
+            message: 'Could not load SVG details for this logo.',
           });
         }
+      })
+      .finally(() => {
+        finishLoading();
       });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -77,6 +82,7 @@ export default function LogoInspectorModal({
     window.addEventListener('keydown', onKeyDown);
     return () => {
       active = false;
+      finishLoading();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [slug, onClose]);
@@ -321,7 +327,7 @@ export default function LogoInspectorModal({
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-zinc-200 text-zinc-700 hover:text-zinc-950 transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>GitHub Raw</span>
+                    <span>Raw SVG</span>
                   </a>
                   <a
                     href={`/api/logo/${encodeURIComponent(detail.slug)}?minify=1`}

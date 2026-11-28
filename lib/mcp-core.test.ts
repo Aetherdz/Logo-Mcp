@@ -8,6 +8,14 @@ import {
 } from './catalog';
 import { estimateTokens, minifySvg } from './svg-optimizer';
 import { handleMcpRequest, MCP_TOOLS } from './mcp-protocol';
+import {
+  buildStructuredDataGraph,
+  formatStarCount,
+  GEO_FAQ_ITEMS,
+  resolveProjectRepo,
+  resolveProjectRepoUrl,
+  serializeJsonLd,
+} from './seo';
 
 test('catalog indexes exact 15,019 real logos across 20 categories', () => {
   const summary = getCatalogSummary();
@@ -120,4 +128,38 @@ test('MCP protocol rejects unknown method with -32601', async () => {
   const res = await handleMcpRequest({ jsonrpc: '2.0', id: 9, method: 'unknown/method' });
   assert.ok(res && res.error);
   assert.equal(res.error.code, -32601);
+});
+
+test('SEO/GEO structured data graph includes all schema types, escapes HTML, and formats star counts', () => {
+  const graph = buildStructuredDataGraph({
+    total: 15019,
+    icons: 13073,
+    wordmarks: 1946,
+    categoryCount: 20,
+  });
+  const types = graph['@graph'].map((n) => n['@type']);
+  assert.deepEqual(types, [
+    'WebSite',
+    'SoftwareApplication',
+    'Dataset',
+    'HowTo',
+    'FAQPage',
+  ]);
+  const faqNode = graph['@graph'].find((n) => n['@type'] === 'FAQPage') as {
+    mainEntity: unknown[];
+  };
+  assert.equal(faqNode.mainEntity.length, GEO_FAQ_ITEMS.length);
+
+  const safeJson = serializeJsonLd({ danger: '</script><script>alert(1)</script>' });
+  assert.ok(!safeJson.includes('<'));
+  assert.ok(safeJson.includes('\\u003c/script>'));
+
+  assert.equal(formatStarCount(1248), '1,248');
+  assert.equal(formatStarCount(-5), '0');
+
+  assert.equal(resolveProjectRepo(''), null);
+  assert.equal(resolveProjectRepo('https://github.com/my-user/logos-apps-mcp.git'), 'my-user/logos-apps-mcp');
+  assert.equal(resolveProjectRepoUrl('my-user/logos-apps-mcp'), 'https://github.com/my-user/logos-apps-mcp');
+  assert.equal(resolveProjectRepo('invalid repo name'), null);
+  assert.ok(!JSON.stringify(graph).includes('ln-dev7'));
 });

@@ -13,7 +13,7 @@ if (args.includes('--version') || args.includes('-v')) {
 if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(
     [
-      `${SERVER_INFO.name} v${SERVER_INFO.version} — Token-optimized MCP server for ln-dev7/logos-apps (15,019 SVG logos)`,
+      `${SERVER_INFO.name} v${SERVER_INFO.version} — Token-optimized MCP server for 15,019 SVG logos`,
       '',
       'Usage:',
       '  npx -y logos-apps-mcp                 Start stdio MCP server (default for Claude Code & OpenCode)',

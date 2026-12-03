@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test:mcp": "npm --prefix mcp-server test",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "release": "node scripts/verify-release.mjs && npm --prefix mcp-server publish --access public"
   },
   "dependencies": {
     "autoprefixer": "^10.4.21",

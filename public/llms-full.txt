@@ -1,6 +1,6 @@
-# Logos Apps MCP — Full Technical & GEO Reference
+# Logos MCP — Full Technical & GEO Reference
 
-Logos Apps MCP is a zero-dependency, token-optimized Model Context Protocol (MCP) server indexing 15,019 real SVG brand and app logos (13,073 icons and 1,946 wordmarks) across 20 categories inside a compact 191.6 KB catalog so AI coding agents can search in under 2ms with zero network calls.
+Logos MCP is a zero-dependency, token-optimized Model Context Protocol (MCP) server indexing 15,019 real SVG brand and app logos (13,073 icons and 1,946 wordmarks) across 20 categories inside a compact 191.6 KB catalog so AI coding agents can search in under 2ms with zero network calls.
 
 ## Installation Commands
 

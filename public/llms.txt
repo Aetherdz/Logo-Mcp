@@ -1,4 +1,4 @@
-# Logos Apps MCP
+# Logos MCP
 
 > Token-optimized Model Context Protocol (MCP) server and zero-dependency `npx` package indexing 15,019 clean SVG logos across 20 categories (13,073 icons and 1,946 wordmarks). Built for Claude Code, OpenCode, Cursor, Windsurf, and autonomous coding agents.
 

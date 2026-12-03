@@ -20,8 +20,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "logos-mcp": "./bin/logos-mcp.mjs",
-    "logos-apps-mcp": "./bin/logos-mcp.mjs"
+    "logos-mcp": "bin/logos-mcp.mjs",
+    "logos-apps-mcp": "bin/logos-mcp.mjs"
   },
   "files": [
     "bin/",

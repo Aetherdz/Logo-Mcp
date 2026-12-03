@@ -1,9 +1,5 @@
 import type { Metadata } from 'next';
-import {
-  Bricolage_Grotesque,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from 'next/font/google';
+import localFont from 'next/font/local';
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -13,23 +9,25 @@ import {
 } from '@/lib/seo';
 import './globals.css';
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+// Self-hosted variable fonts: no build-time dependency on fonts.googleapis.com,
+// so a Google Fonts outage can never fail a production deployment.
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque-latin.woff2',
+  weight: '500 700',
   variable: '--font-display',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
   variable: '--font-sans',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrains = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '400 600',
   variable: '--font-mono',
   display: 'swap',
 });

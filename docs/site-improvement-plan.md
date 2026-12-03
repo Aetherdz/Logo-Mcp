@@ -86,7 +86,7 @@ npx tsc --noEmit
 npm run build
 npm run verify:release        # package metadata + tarball contents
 node mcp-server/bin/logos-mcp.mjs --version
-curl -s https://mcp-logo.vercel.app/api/health
+curl -s https://mcp-logo.vercel.app/api/mcp | head -c 200
 curl -s -o /dev/null -w "%{http_code}" https://mcp-logo.vercel.app/api/package
 ```
 

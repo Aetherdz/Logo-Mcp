@@ -64,9 +64,17 @@ export const GEO_FAQ_ITEMS: FaqItem[] = [
 ];
 
 export function resolveSiteUrl(): string {
-  const raw = process.env.APP_URL?.trim();
-  if (raw && /^https?:\/\//i.test(raw)) {
-    return raw.replace(/\/+$/, '');
+  const explicit = process.env.APP_URL?.trim();
+  if (explicit && /^https?:\/\//i.test(explicit)) {
+    return explicit.replace(/\/+$/, '');
+  }
+  // On Vercel the canonical domain is exposed automatically; without this the
+  // deployed pages would advertise http://localhost:3000 to crawlers.
+  const vercel =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+  if (vercel) {
+    return `https://${vercel.replace(/^https?:\/\//i, '').replace(/\/+$/, '')}`;
   }
   return 'http://localhost:3000';
 }

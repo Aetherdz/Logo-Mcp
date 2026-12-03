@@ -230,7 +230,7 @@ export default function HeroSection({
                 className="font-display text-[clamp(2.25rem,4.1vw,3.65rem)] leading-[1.04] font-semibold tracking-tight text-[var(--ink)] text-balance max-w-2xl"
               >
                 {t('hero.h1a')}{' '}
-                <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-emerald-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-emerald-600 dark:from-indigo-400 dark:via-sky-400 dark:to-emerald-400 bg-clip-text text-transparent">
                   {t('hero.h1b')}
                 </span>
               </motion.h1>

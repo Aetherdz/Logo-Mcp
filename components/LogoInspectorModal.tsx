@@ -111,7 +111,7 @@ export default function LogoInspectorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-zinc-950/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--inverse)]/50 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -120,18 +120,18 @@ export default function LogoInspectorModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="inspector-title"
-        className="w-full max-w-2xl bg-white border border-zinc-200 rounded-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full max-w-2xl bg-[var(--surface)] border border-[var(--line)] rounded-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-zinc-200 flex items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h3
               id="inspector-title"
-              className="font-mono text-base font-semibold text-zinc-950 truncate"
+              className="font-mono text-base font-semibold text-[var(--ink)] truncate"
             >
               {slug}.svg
             </h3>
-            <p className="text-xs text-zinc-500 mt-0.5">
+            <p className="text-xs text-[var(--muted2)] mt-0.5">
               {detail ? `${detail.categoryName} · ${detail.variant}` : 'Loading logo metadata…'}
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function LogoInspectorModal({
             type="button"
             onClick={onClose}
             aria-label="Close logo inspector"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--subtle2)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -148,7 +148,7 @@ export default function LogoInspectorModal({
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {loading ? (
-            <div className="py-12 text-center text-sm text-zinc-500">
+            <div className="py-12 text-center text-sm text-[var(--muted2)]">
               Fetching SVG &amp; calculating token metrics…
             </div>
           ) : error ? (
@@ -157,10 +157,10 @@ export default function LogoInspectorModal({
             <>
               {/* Preview + Metrics Split */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch">
-                <div className="sm:col-span-5 flex flex-col border border-zinc-200 rounded-lg overflow-hidden">
+                <div className="sm:col-span-5 flex flex-col border border-[var(--line)] rounded-lg overflow-hidden">
                   <div
                     className={`flex-1 min-h-[150px] flex items-center justify-center p-6 transition-colors ${
-                      darkPreview ? 'bg-zinc-950' : 'bg-[#FAFAFA]'
+                      darkPreview ? 'bg-zinc-950' : 'bg-[var(--canvas)]'
                     }`}
                   >
                     <img
@@ -172,14 +172,14 @@ export default function LogoInspectorModal({
                       className="max-w-[96px] max-h-[72px] object-contain"
                     />
                   </div>
-                  <div className="px-3 py-2 border-t border-zinc-200 bg-white flex items-center justify-between text-xs">
-                    <span className="text-zinc-500">Surface</span>
+                  <div className="px-3 py-2 border-t border-[var(--line)] bg-[var(--surface)] flex items-center justify-between text-xs">
+                    <span className="text-[var(--muted2)]">Surface</span>
                     <div className="inline-flex gap-1">
                       <button
                         type="button"
                         onClick={() => setDarkPreview(false)}
                         className={`px-2 py-0.5 rounded text-xs ${
-                          !darkPreview ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:bg-zinc-100'
+                          !darkPreview ? 'bg-[var(--inverse)] text-white' : 'text-[var(--muted)] hover:bg-[var(--subtle2)]'
                         }`}
                       >
                         Light
@@ -188,7 +188,7 @@ export default function LogoInspectorModal({
                         type="button"
                         onClick={() => setDarkPreview(true)}
                         className={`px-2 py-0.5 rounded text-xs ${
-                          darkPreview ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:bg-zinc-100'
+                          darkPreview ? 'bg-[var(--inverse)] text-white' : 'text-[var(--muted)] hover:bg-[var(--subtle2)]'
                         }`}
                       >
                         Dark
@@ -198,26 +198,26 @@ export default function LogoInspectorModal({
                 </div>
 
                 {/* Token & Byte Comparison */}
-                <div className="sm:col-span-7 border border-zinc-200 rounded-lg p-4 bg-[#FAFAFA] flex flex-col justify-between">
+                <div className="sm:col-span-7 border border-[var(--line)] rounded-lg p-4 bg-[var(--canvas)] flex flex-col justify-between">
                   <div>
-                    <p className="text-xs font-semibold text-zinc-950 mb-3">
+                    <p className="text-xs font-semibold text-[var(--ink)] mb-3">
                       Measured Size &amp; Token Budget
                     </p>
                     <dl className="space-y-2.5 text-xs font-mono tabular-nums">
                       <div className="flex justify-between">
-                        <dt className="text-zinc-500">Raw SVG XML</dt>
-                        <dd className="text-zinc-700">
+                        <dt className="text-[var(--muted2)]">Raw SVG XML</dt>
+                        <dd className="text-[var(--ink-soft)]">
                           {detail.metrics.originalBytes.toLocaleString()} B · ~{detail.metrics.originalTokens.toLocaleString()} tok
                         </dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-zinc-500">Minified SVG</dt>
-                        <dd className="text-zinc-950 font-medium">
+                        <dt className="text-[var(--muted2)]">Minified SVG</dt>
+                        <dd className="text-[var(--ink)] font-medium">
                           {detail.metrics.minifiedBytes.toLocaleString()} B (-{detail.metrics.savedPercent}%) · ~{detail.metrics.minifiedTokens.toLocaleString()} tok
                         </dd>
                       </div>
-                      <div className="flex justify-between pt-2 border-t border-zinc-200">
-                        <dt className="text-zinc-900 font-sans font-medium">MCP URL mode</dt>
+                      <div className="flex justify-between pt-2 border-t border-[var(--line)]">
+                        <dt className="text-[var(--ink)] font-sans font-medium">MCP URL mode</dt>
                         <dd className="text-indigo-600 font-semibold">
                           ~{detail.metrics.urlModeTokens} tokens
                         </dd>
@@ -226,8 +226,8 @@ export default function LogoInspectorModal({
                   </div>
 
                   {detail.variants.length > 1 && (
-                    <div className="mt-4 pt-3 border-t border-zinc-200">
-                      <p className="text-[11px] text-zinc-500 mb-1.5">Available variants</p>
+                    <div className="mt-4 pt-3 border-t border-[var(--line)]">
+                      <p className="text-[11px] text-[var(--muted2)] mb-1.5">Available variants</p>
                       <div className="flex flex-wrap gap-1.5">
                         {detail.variants.map((v) => (
                           <button
@@ -236,8 +236,8 @@ export default function LogoInspectorModal({
                             onClick={() => onSelectSlug(v.slug)}
                             className={`px-2.5 py-1 text-xs font-mono rounded border transition-colors ${
                               v.slug === detail.slug
-                                ? 'bg-zinc-950 text-white border-zinc-950'
-                                : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                ? 'bg-[var(--inverse)] text-white border-zinc-950'
+                                : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--line)] hover:border-zinc-400'
                             }`}
                           >
                             {v.slug}
@@ -252,7 +252,7 @@ export default function LogoInspectorModal({
               {/* Snippet Switcher */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <div className="inline-flex flex-wrap gap-1 p-1 bg-zinc-100 rounded-md border border-zinc-200/80">
+                  <div className="inline-flex flex-wrap gap-1 p-1 bg-[var(--subtle2)] rounded-md border border-[var(--line-soft)]">
                     {[
                       { id: 'mcpSave' as const, label: 'MCP Save' },
                       { id: 'mcpUrl' as const, label: 'MCP URL' },
@@ -266,8 +266,8 @@ export default function LogoInspectorModal({
                         onClick={() => setSnippetTab(t.id)}
                         className={`px-2.5 py-1 text-xs font-medium rounded transition-colors ${
                           snippetTab === t.id
-                            ? 'bg-white text-zinc-950 shadow-xs'
-                            : 'text-zinc-600 hover:text-zinc-950'
+                            ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
+                            : 'text-[var(--muted)] hover:text-[var(--ink)]'
                         }`}
                       >
                         {t.label}
@@ -278,7 +278,7 @@ export default function LogoInspectorModal({
                   <button
                     type="button"
                     onClick={() => copyValue('snippet', activeSnippet)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:border-zinc-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--line)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] transition-colors"
                   >
                     {copiedKey === 'snippet' ? (
                       <>
@@ -294,17 +294,17 @@ export default function LogoInspectorModal({
                   </button>
                 </div>
 
-                <pre className="p-4 rounded-md bg-zinc-950 text-zinc-100 font-mono text-xs overflow-auto max-h-48 leading-relaxed whitespace-pre-wrap break-all">
+                <pre className="p-4 rounded-md bg-[var(--inverse)] text-zinc-100 font-mono text-xs overflow-auto max-h-48 leading-relaxed whitespace-pre-wrap break-all">
                   <code>{activeSnippet}</code>
                 </pre>
               </div>
 
               {/* Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-zinc-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--line)]">
                 <button
                   type="button"
                   onClick={() => copyValue('cdn', detail.cdnUrl)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:border-zinc-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-[var(--line)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] transition-colors"
                 >
                   {copiedKey === 'cdn' ? (
                     <>
@@ -324,7 +324,7 @@ export default function LogoInspectorModal({
                     href={detail.rawUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-zinc-200 text-zinc-700 hover:text-zinc-950 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-[var(--line)] text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Raw SVG</span>
@@ -332,7 +332,7 @@ export default function LogoInspectorModal({
                   <a
                     href={`/api/logo/${encodeURIComponent(detail.slug)}?minify=1`}
                     download={`${detail.slug}.svg`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md bg-zinc-950 hover:bg-indigo-600 text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md bg-[var(--inverse)] hover:bg-indigo-600 text-white transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Download Minified .svg</span>

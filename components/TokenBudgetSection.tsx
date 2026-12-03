@@ -1,5 +1,7 @@
 'use client';
 
+import { usePreferences } from '@/components/PreferencesProvider';
+
 import { useState } from 'react';
 import { motion } from 'motion/react';
 
@@ -52,6 +54,7 @@ const BENCHMARKS: BenchmarkRow[] = [
 type SimMode = 'save' | 'url' | 'svg';
 
 export default function TokenBudgetSection() {
+  const { t } = usePreferences();
   const [logoCount, setLogoCount] = useState(8);
   const [simMode, setSimMode] = useState<SimMode>('save');
 
@@ -64,8 +67,8 @@ export default function TokenBudgetSection() {
   const optimizedRatio = Math.max(2, Math.min(100, Math.round((optimizedTotal / naiveTotal) * 100)));
 
   return (
-    <section id="tokens" className="scroll-mt-16 border-b border-zinc-200 bg-white">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+    <section id="tokens" className="scroll-mt-16 border-b border-[var(--line)] bg-[var(--surface)]">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-14 lg:py-20">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -80,47 +83,39 @@ export default function TokenBudgetSection() {
           +
         </span>
 
-        <div className="pb-8 border-b border-zinc-200">
-          <p className="text-xs font-mono font-medium text-indigo-600 mb-2">02. Token Architecture</p>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance max-w-2xl">
-            Engineered to keep raw SVG XML out of your agent&apos;s context window
-          </h2>
-          <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
-            Every design choice in{' '}
-            <code className="font-mono text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-200/70 px-1.5 py-0.5 rounded">
-              logos-mcp
-            </code>{' '}
-            targets the four largest sources of MCP context bloat: static tool schemas, pretty-printed JSON lists, inline XML dumps, and serial N-call loops.
-          </p>
+        <div className="pb-8 border-b border-[var(--line)]">
+          <p className="angle-tag text-xs font-mono font-medium text-indigo-600 mb-2">{t('tokens.tag')}</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)] text-balance max-w-2xl">{t('tokens.title')}</h2>
+          <p className="mt-2 text-sm text-[var(--muted)] max-w-2xl">{t('tokens.lead')}</p>
         </div>
 
         {/* Measured Comparison Table + Interactive Task Estimator */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left 7 cols: Measured Benchmark Table */}
-          <div className="lg:col-span-7 border border-zinc-200 rounded-lg overflow-hidden bg-[#FAFAFA] shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
-            <div className="px-5 py-3.5 border-b border-zinc-200 bg-white flex items-center justify-between text-xs">
-              <span className="font-semibold text-zinc-950">Measured Token Footprint per Operation</span>
-              <span className="font-mono text-zinc-500">Naive MCP vs logos MCP</span>
+          <div className="chamfer-corner lg:col-span-7 border border-[var(--line)] rounded-lg overflow-hidden bg-[var(--canvas)] shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
+            <div className="px-5 py-3.5 border-b border-[var(--line)] bg-[var(--surface)] flex items-center justify-between text-xs">
+              <span className="font-semibold text-[var(--ink)]">Measured Token Footprint per Operation</span>
+              <span className="font-mono text-[var(--muted2)]">Naive MCP vs logos MCP</span>
             </div>
 
-            <div className="divide-y divide-zinc-200">
+            <div className="divide-y divide-[var(--line)]">
               {BENCHMARKS.map((row, idx) => {
                 const reduction = Math.round(
                   ((row.naiveTokens - row.optimizedTokens) / row.naiveTokens) * 100
                 );
                 const optRatio = Math.max(0.025, row.optimizedTokens / row.naiveTokens);
                 return (
-                  <div key={row.operation} className="px-5 py-4 bg-white hover:bg-indigo-50/25 transition-colors">
+                  <div key={row.operation} className="px-5 py-4 bg-[var(--surface)] hover:bg-indigo-50/25 transition-colors">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
-                        <p className="text-sm font-medium text-zinc-950">{row.operation}</p>
-                        <p className="text-xs text-zinc-500 mt-0.5">{row.mechanism}</p>
+                        <p className="text-sm font-medium text-[var(--ink)]">{row.operation}</p>
+                        <p className="text-xs text-[var(--muted2)] mt-0.5">{row.mechanism}</p>
                       </div>
                       <div className="text-right font-mono text-xs tabular-nums">
                         <span className="text-zinc-400 line-through mr-2">
                           {row.naiveTokens.toLocaleString()}
                         </span>
-                        <span className="text-zinc-950 font-semibold">
+                        <span className="text-[var(--ink)] font-semibold">
                           {row.optimizedTokens.toLocaleString()} tok
                         </span>
                         <span className="ml-2 text-emerald-700 font-semibold">-{reduction}%</span>
@@ -128,7 +123,7 @@ export default function TokenBudgetSection() {
                     </div>
 
                     {/* Compositor-only proportional bar */}
-                    <div className="mt-3 h-2 w-full bg-zinc-100 rounded-full overflow-hidden">
+                    <div className="mt-3 h-2 w-full bg-[var(--subtle2)] rounded-full overflow-hidden">
                       <motion.div
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: optRatio }}
@@ -148,17 +143,17 @@ export default function TokenBudgetSection() {
           </div>
 
           {/* Right 5 cols: Interactive Session Token Calculator */}
-          <div className="lg:col-span-5 border border-zinc-200 rounded-lg bg-[#FAFAFA] p-6 shadow-[0_2px_10px_rgba(79,70,229,0.04)]">
-            <h3 className="font-display text-lg font-semibold text-zinc-950">
+          <div className="lg:col-span-5 border border-[var(--line)] rounded-lg bg-[var(--canvas)] p-6 shadow-[0_2px_10px_rgba(79,70,229,0.04)]">
+            <h3 className="font-display text-lg font-semibold text-[var(--ink)]">
               Interactive Context Savings Estimator
             </h3>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-[var(--muted2)] mt-1">
               Estimate total prompt tokens across schema load, search, and delivery for a real frontend task.
             </p>
 
             <div className="mt-6">
               <div className="flex items-center justify-between text-xs mb-2">
-                <label htmlFor="logo-count-range" className="font-medium text-zinc-700">
+                <label htmlFor="logo-count-range" className="font-medium text-[var(--ink-soft)]">
                   Logos needed in task
                 </label>
                 <span className="font-mono font-semibold text-indigo-700 tabular-nums">
@@ -182,10 +177,10 @@ export default function TokenBudgetSection() {
             </div>
 
             <div className="mt-6">
-              <span className="block text-xs font-medium text-zinc-700 mb-2">
+              <span className="block text-xs font-medium text-[var(--ink-soft)] mb-2">
                 Delivery mode
               </span>
-              <div className="grid grid-cols-3 gap-1 p-1 bg-zinc-200/70 rounded-md">
+              <div className="grid grid-cols-3 gap-1 p-1 bg-[var(--subtle2)]/70 rounded-md">
                 {[
                   { id: 'save' as const, label: 'Disk Save' },
                   { id: 'url' as const, label: 'CDN URL' },
@@ -199,14 +194,14 @@ export default function TokenBudgetSection() {
                       onClick={() => setSimMode(m.id)}
                       aria-pressed={active}
                       className={`relative py-1.5 px-2 text-xs font-medium rounded transition-colors whitespace-nowrap ${
-                        active ? 'text-indigo-700' : 'text-zinc-600 hover:text-zinc-950'
+                        active ? 'text-indigo-700' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="simModeTab"
                           transition={{ type: 'spring', stiffness: 520, damping: 38 }}
-                          className="absolute inset-0 bg-white rounded shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
+                          className="absolute inset-0 bg-[var(--surface)] rounded shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
                         />
                       )}
                       <span className="relative z-10">{m.label}</span>
@@ -217,25 +212,25 @@ export default function TokenBudgetSection() {
             </div>
 
             {/* Visual comparison bar */}
-            <div className="mt-6 pt-6 border-t border-zinc-200 space-y-3.5 font-mono text-xs tabular-nums">
+            <div className="mt-6 pt-6 border-t border-[var(--line)] space-y-3.5 font-mono text-xs tabular-nums">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-zinc-500">Naive MCP server</span>
+                  <span className="text-[var(--muted2)]">Naive MCP server</span>
                   <span className="text-rose-700 font-medium">{naiveTotal.toLocaleString()} tokens</span>
                 </div>
-                <div className="h-2 w-full bg-zinc-200 rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-[var(--subtle2)] rounded-full overflow-hidden">
                   <div className="h-full w-full bg-rose-400/80 rounded-full" />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-zinc-500">logos MCP ({simMode})</span>
+                  <span className="text-[var(--muted2)]">logos MCP ({simMode})</span>
                   <span className="text-emerald-700 font-semibold">
                     {optimizedTotal.toLocaleString()} tokens
                   </span>
                 </div>
-                <div className="h-2 w-full bg-zinc-200 rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-[var(--subtle2)] rounded-full overflow-hidden">
                   <motion.div
                     animate={{ scaleX: optimizedRatio / 100 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
@@ -262,8 +257,8 @@ export default function TokenBudgetSection() {
         </div>
 
         {/* 4 Architectural Principles in Clean 2x2 Swiss Hairline Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 border border-zinc-200 rounded-lg divide-y md:divide-y-0 md:divide-x divide-zinc-200 overflow-hidden bg-white">
-          <div className="divide-y divide-zinc-200">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 border border-[var(--line)] rounded-lg divide-y md:divide-y-0 md:divide-x divide-[var(--line)] overflow-hidden bg-[var(--surface)]">
+          <div className="divide-y divide-[var(--line)]">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -272,10 +267,10 @@ export default function TokenBudgetSection() {
               className="p-6 hover:bg-indigo-50/30 transition-colors"
             >
               <p className="font-mono text-xs font-semibold text-indigo-600">01</p>
-              <h3 className="mt-1.5 text-base font-semibold text-zinc-950">
+              <h3 className="mt-1.5 text-base font-semibold text-[var(--ink)]">
                 Five Focused Tools, Terse Schemas
               </h3>
-              <p className="mt-1.5 text-sm text-zinc-600 leading-relaxed">
+              <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
                 Instead of registering 15+ overlapping endpoints with paragraph-long descriptions, all 15,019 logos are served through 5 surgical tools totaling ~330 schema tokens.
               </p>
             </motion.div>
@@ -287,17 +282,17 @@ export default function TokenBudgetSection() {
               className="p-6 hover:bg-sky-50/35 transition-colors"
             >
               <p className="font-mono text-xs font-semibold text-sky-600">02</p>
-              <h3 className="mt-1.5 text-base font-semibold text-zinc-950">
+              <h3 className="mt-1.5 text-base font-semibold text-[var(--ink)]">
                 Pipe-Delimited TSV Responses
               </h3>
-              <p className="mt-1.5 text-sm text-zinc-600 leading-relaxed">
+              <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
                 Search results and category listings stream compact{' '}
-                <code className="font-mono text-xs bg-zinc-100 px-1 rounded">slug|cat|var</code> rows rather than repeating JSON keys, braces, and boilerplate URLs on every match.
+                <code className="font-mono text-xs bg-[var(--subtle2)] px-1 rounded">slug|cat|var</code> rows rather than repeating JSON keys, braces, and boilerplate URLs on every match.
               </p>
             </motion.div>
           </div>
 
-          <div className="divide-y divide-zinc-200">
+          <div className="divide-y divide-[var(--line)]">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -306,11 +301,11 @@ export default function TokenBudgetSection() {
               className="p-6 hover:bg-emerald-50/35 transition-colors"
             >
               <p className="font-mono text-xs font-semibold text-emerald-600">03</p>
-              <h3 className="mt-1.5 text-base font-semibold text-zinc-950">
+              <h3 className="mt-1.5 text-base font-semibold text-[var(--ink)]">
                 Zero-Context Workspace Disk Saves
               </h3>
-              <p className="mt-1.5 text-sm text-zinc-600 leading-relaxed">
-                With <code className="font-mono text-xs bg-zinc-100 px-1 rounded">mode=&quot;save&quot;</code>, the local stdio server fetches, minifies, and writes the{' '}
+              <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
+                With <code className="font-mono text-xs bg-[var(--subtle2)] px-1 rounded">mode=&quot;save&quot;</code>, the local stdio server fetches, minifies, and writes the{' '}
                 <code className="font-mono text-xs">.svg</code> straight into your project folder, returning only a 1-line confirmation.
               </p>
             </motion.div>
@@ -322,10 +317,10 @@ export default function TokenBudgetSection() {
               className="p-6 hover:bg-amber-50/35 transition-colors"
             >
               <p className="font-mono text-xs font-semibold text-amber-600">04</p>
-              <h3 className="mt-1.5 text-base font-semibold text-zinc-950">
+              <h3 className="mt-1.5 text-base font-semibold text-[var(--ink)]">
                 SVG Minifier &amp; maxBytes Guard
               </h3>
-              <p className="mt-1.5 text-sm text-zinc-600 leading-relaxed">
+              <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
                 When inline XML is explicitly needed, comments, Inkscape/Sodipodi namespaces, and excess path precision are stripped automatically — and oversized SVGs are safely blocked with a CDN fallback.
               </p>
             </motion.div>

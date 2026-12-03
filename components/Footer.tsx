@@ -1,25 +1,31 @@
+'use client';
+
+import { usePreferences } from '@/components/PreferencesProvider';
+
 interface FooterProps {
   projectRepo: string | null;
   projectRepoUrl: string | null;
 }
 
 export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
+  const { t } = usePreferences();
+
   return (
-    <footer className="bg-white">
-      <div className="max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <footer className="bg-[var(--surface)]">
+      <div className="max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
-          <p className="font-display text-sm font-semibold text-zinc-950">logos MCP</p>
-          <p className="text-xs text-zinc-500 mt-1 max-w-lg leading-relaxed">
-            Zero-dependency, token-optimized MCP server indexing 15,019 SVG logos. Released under the MIT license; individual brand logos remain trademarks of their respective owners.
+          <p className="font-display text-sm font-semibold text-[var(--ink)]">logos MCP</p>
+          <p className="text-xs text-[var(--muted2)] mt-1 max-w-lg leading-relaxed">
+            {t('footer.tagline')}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-zinc-600">
+        <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--muted)]">
           <a
             href="/llms.txt"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+            className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
           >
             llms.txt
           </a>
@@ -27,7 +33,7 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
             href="/sitemap.xml"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+            className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
           >
             Sitemap
           </a>
@@ -35,7 +41,7 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
             href="/api/mcp"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+            className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
           >
             HTTP Endpoint
           </a>
@@ -43,14 +49,14 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
             href="https://www.npmjs.com/package/logos-mcp"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+            className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
           >
             npm
           </a>
           <a
             href="/api/package"
             download="logos-mcp-1.1.0.tar.gz"
-            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+            className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
           >
             Download npx Tarball
           </a>
@@ -59,7 +65,7 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
               href={projectRepoUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+              className="hover:text-[var(--ink)] transition-colors whitespace-nowrap"
             >
               {projectRepo ?? 'GitHub Repository'}
             </a>

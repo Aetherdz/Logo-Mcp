@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import PreferencesProvider from '@/components/PreferencesProvider';
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -97,13 +98,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
+      suppressHydrationWarning
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} scroll-smooth`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#FAFAFA] text-[#09090B] font-sans antialiased selection:bg-indigo-600/15 selection:text-indigo-900"
+        className="bg-[var(--canvas)] text-[var(--ink)] font-sans antialiased selection:bg-indigo-600/15 selection:text-indigo-900"
       >
-        {children}
+        <script
+          // Applies persisted theme and locale before first paint so a dark
+          // or Arabic visitor never sees a flash of the light English page.
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('logos-mcp-theme');var dark=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(dark)d.classList.add('dark');var l=localStorage.getItem('logos-mcp-locale');if(l==='ar'){d.lang='ar';d.dir='rtl';}}catch(e){}})();`,
+          }}
+        />
+        <PreferencesProvider>{children}</PreferencesProvider>
       </body>
     </html>
   );

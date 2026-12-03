@@ -1,5 +1,180 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --subtle: #f4f4f5;
+  --subtle2: #e9e9ee;
+  --ink: #09090b;
+  --ink-soft: #27272a;
+  --muted: #52525b;
+  --muted2: #71717a;
+  --line: #e4e4e7;
+  --line-soft: rgba(228, 228, 231, 0.8);
+  --line-strong: #d4d4d8;
+  --inverse: #09090b;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #08080b;
+  --surface: #101014;
+  --subtle: #15151b;
+  --subtle2: #1e1e26;
+  --ink: #fafafa;
+  --ink-soft: #e4e4e7;
+  --muted: #b4b4bf;
+  --muted2: #9a9aa7;
+  --line: #26262f;
+  --line-soft: rgba(38, 38, 47, 0.85);
+  --line-strong: #3a3a46;
+  --inverse: #4f46e5;
+  color-scheme: dark;
+}
+
+/* Accent surfaces need their own dark counterparts: the light indigo chips
+   and muted accent text would otherwise glare or lose contrast. */
+.dark [class~="bg-indigo-50"],
+.dark [class*="bg-indigo-50/"] {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+
+.dark [class~="bg-blue-50"],
+.dark [class*="bg-blue-50/"] {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+.dark [class~="bg-violet-50"],
+.dark [class*="bg-violet-50/"] {
+  background-color: rgba(139, 92, 246, 0.16) !important;
+}
+
+.dark [class~="bg-sky-50"],
+.dark [class*="bg-sky-50/"] {
+  background-color: rgba(14, 165, 233, 0.16) !important;
+}
+
+.dark [class~="bg-emerald-50"],
+.dark [class*="bg-emerald-50/"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.dark [class~="bg-amber-50"],
+.dark [class*="bg-amber-50/"] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+.dark [class~="bg-fuchsia-50"],
+.dark [class*="bg-fuchsia-50/"] {
+  background-color: rgba(217, 70, 239, 0.14) !important;
+}
+
+.dark [class~="bg-teal-50"],
+.dark [class*="bg-teal-50/"] {
+  background-color: rgba(20, 184, 166, 0.14) !important;
+}
+
+.dark [class~="bg-rose-50"],
+.dark [class*="bg-rose-50/"] {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+
+.dark [class~="bg-slate-50"],
+.dark [class*="bg-slate-50/"],
+.dark [class*="bg-zinc-100/80"] {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.dark [class*="border-indigo-200"] {
+  border-color: rgba(129, 140, 248, 0.34);
+}
+
+.dark [class~="text-indigo-700"],
+.dark [class~="text-indigo-950"] {
+  color: #b4bcfd !important;
+}
+
+.dark [class~="text-blue-700"] {
+  color: #93c5fd !important;
+}
+
+.dark [class~="text-violet-700"] {
+  color: #c4b5fd !important;
+}
+
+.dark [class~="text-sky-600"],
+.dark [class~="text-sky-700"] {
+  color: #7dd3fc !important;
+}
+
+.dark [class~="text-emerald-600"],
+.dark [class~="text-emerald-700"] {
+  color: #6ee7b7 !important;
+}
+
+.dark [class~="text-amber-600"],
+.dark [class~="text-amber-800"] {
+  color: #fcd34d !important;
+}
+
+.dark [class~="text-fuchsia-700"] {
+  color: #f0abfc !important;
+}
+
+.dark [class~="text-teal-700"] {
+  color: #5eead4 !important;
+}
+
+.dark [class~="text-rose-700"] {
+  color: #fda4af !important;
+}
+
+.dark [class~="text-slate-700"],
+.dark [class~="text-zinc-900"] {
+  color: #e4e4e7 !important;
+}
+
+
+.dark .skeleton-shimmer {
+  background-color: #17171d;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dark .architectural-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+}
+
+.dark .hero-luminous-mesh {
+  /* The mesh and the dot matrix share one element, so both layers must be
+     declared together: tiling a radial mesh at 20px produced a checkerboard. */
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0) 46%),
+    radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.18) 0%, rgba(14, 165, 233, 0) 44%),
+    radial-gradient(circle at 62% 88%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 46%);
+  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* Brand SVGs keep their original colors, so they sit on a light specimen
+   plate in dark mode instead of disappearing into the dark surface. */
+.dark .logo-plate {
+  background-color: #f4f4f5;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+
 @theme inline {
   --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -29,9 +204,12 @@
 /* Luminous editorial atmospheric wash for the Hero opening section */
 .hero-luminous-mesh {
   background-image:
+    radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px),
     radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.095) 0%, rgba(79, 70, 229, 0) 44%),
     radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.085) 0%, rgba(14, 165, 233, 0) 42%),
     radial-gradient(circle at 62% 88%, rgba(16, 185, 129, 0.075) 0%, rgba(16, 185, 129, 0) 44%);
+  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 
 /* Compositor-only infinite horizontal showcase marquee */
@@ -82,6 +260,59 @@
 .pipeline-beam {
   will-change: transform, opacity;
   animation: pipeline-beam 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Angular editorial language: chamfered corner hairlines and slanted tags.
+   Kept border-box friendly so existing grid lines stay crisp. */
+.chamfer-corner {
+  position: relative;
+}
+
+.chamfer-corner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  background: linear-gradient(
+    225deg,
+    transparent 0 46%,
+    rgba(79, 70, 229, 0.38) 47% 49%,
+    rgba(79, 70, 229, 0.12) 50% 52%,
+    transparent 53% 100%
+  );
+  z-index: 1;
+}
+
+.angle-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 10px 3px 9px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.09), rgba(79, 70, 229, 0.02));
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+
+.angle-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(79, 70, 229, 0.26);
+  clip-path: inherit;
+  pointer-events: none;
+}
+
+.angle-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  background: #4f46e5;
+  transform: rotate(45deg);
+  flex: none;
 }
 
 /* Compositor-only skeleton shimmer (transform only — zero layout repaint) */

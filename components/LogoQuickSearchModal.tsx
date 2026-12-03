@@ -158,10 +158,10 @@ function QuickSearchDialogContent({
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       onClick={(e) => e.stopPropagation()}
       onKeyDown={handleKeyDown}
-      className="w-full max-w-xl bg-white border border-zinc-200 rounded-xl shadow-2xl overflow-hidden"
+      className="w-full max-w-xl bg-[var(--surface)] border border-[var(--line)] rounded-xl shadow-2xl overflow-hidden"
     >
       {/* Search input header */}
-      <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200">
+      <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--line)]">
         {loading ? (
           <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0" aria-hidden="true" />
         ) : (
@@ -177,14 +177,14 @@ function QuickSearchDialogContent({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Jump to any of 15,019 SVG logos (e.g. stripe, claude, rust)…"
-          className="flex-1 text-sm text-zinc-950 placeholder:text-zinc-400 bg-transparent focus:outline-none"
+          className="flex-1 text-sm text-[var(--ink)] placeholder:text-zinc-400 bg-transparent focus:outline-none"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label="Clear quick search"
-            className="p-1 text-zinc-400 hover:text-zinc-900 rounded"
+            className="p-1 text-zinc-400 hover:text-[var(--ink)] rounded"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -193,7 +193,7 @@ function QuickSearchDialogContent({
           type="button"
           onClick={onClose}
           aria-label="Close quick search"
-          className="px-2 py-1 text-[11px] font-mono text-zinc-500 hover:text-zinc-900 bg-zinc-100 border border-zinc-200 rounded"
+          className="px-2 py-1 text-[11px] font-mono text-[var(--muted2)] hover:text-[var(--ink)] bg-[var(--subtle2)] border border-[var(--line)] rounded"
         >
           ESC
         </button>
@@ -203,10 +203,10 @@ function QuickSearchDialogContent({
       <div className="max-h-[380px] overflow-y-auto divide-y divide-zinc-100">
         {items.length === 0 && !loading ? (
           <div className="py-12 px-6 text-center">
-            <p className="text-sm font-medium text-zinc-900">
+            <p className="text-sm font-medium text-[var(--ink)]">
               No logos matched &quot;{query}&quot;
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-[var(--muted2)] mt-1">
               Try a shorter brand slug like github, vercel, openai, or postgres.
             </p>
           </div>
@@ -224,7 +224,7 @@ function QuickSearchDialogContent({
                 key={item.slug}
                 onMouseEnter={() => setActiveIndex(idx)}
                 className={`flex items-center justify-between gap-3 px-4 py-2.5 transition-colors ${
-                  isActive ? 'bg-indigo-50/70' : 'bg-white'
+                  isActive ? 'bg-indigo-50/70' : 'bg-[var(--surface)]'
                 }`}
               >
                 <button
@@ -235,21 +235,21 @@ function QuickSearchDialogContent({
                   }}
                   className="flex items-center gap-3 min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-indigo-600 rounded"
                 >
-                  <span className="w-9 h-9 rounded-md border border-zinc-200 bg-white flex items-center justify-center p-1.5 shrink-0">
+                  <span className="w-9 h-9 rounded-md border border-[var(--line)] bg-[var(--surface)] flex items-center justify-center p-1.5 shrink-0">
                     <img
                       src={imgSrc}
                       alt={item.slug}
                       width={24}
                       height={24}
                       referrerPolicy="no-referrer"
-                      className="max-w-full max-h-full object-contain"
+                      className="logo-plate max-w-full max-h-full object-contain"
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-sm font-medium text-zinc-950 truncate">
+                    <span className="block font-mono text-sm font-medium text-[var(--ink)] truncate">
                       {item.slug}.svg
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs text-zinc-500">
+                    <span className="flex items-center gap-1.5 text-xs text-[var(--muted2)]">
                       <span className={`font-medium ${theme.accentText}`}>{item.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.variant}</span>
@@ -262,7 +262,7 @@ function QuickSearchDialogContent({
                     type="button"
                     onClick={() => handleCopyCdn(item.slug)}
                     aria-label={`Copy CDN URL for ${item.slug}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-zinc-400 hover:text-[var(--ink)] transition-colors whitespace-nowrap"
                   >
                     {isCopied ? (
                       <>
@@ -296,7 +296,7 @@ function QuickSearchDialogContent({
       </div>
 
       {/* Footer hints */}
-      <div className="px-4 py-2.5 border-t border-zinc-200 bg-zinc-50 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+      <div className="px-4 py-2.5 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--muted2)]">
         <span>{trimmedQuery ? `Matches for "${trimmedQuery}"` : 'Featured local specimens'}</span>
         <span>↑↓ navigate · Enter inspect · Esc close</span>
       </div>
@@ -317,7 +317,7 @@ export default function LogoQuickSearchModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-[3px] flex items-start justify-center pt-[10vh] px-4"
+          className="fixed inset-0 z-50 bg-[var(--inverse)]/55 backdrop-blur-[3px] flex items-start justify-center pt-[10vh] px-4"
           onClick={onClose}
           role="dialog"
           aria-modal="true"

@@ -12,6 +12,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { AnimatePresence, motion, type Variants } from 'motion/react';
+import { usePreferences } from '@/components/PreferencesProvider';
 import {
   SHOWCASE_MARQUEE_LOGOS,
   computePipelineComparison,
@@ -132,6 +133,7 @@ export default function HeroSection({
   onOpenQuickSearch,
   isPaused = false,
 }: HeroSectionProps) {
+  const { t } = usePreferences();
   const matrixSpecimens = specimens.slice(0, 20);
   const [quickTab, setQuickTab] = useState<QuickTab>('claude');
   const [flowMode, setFlowMode] = useState<HeroFlowMode>('save');
@@ -184,8 +186,8 @@ export default function HeroSection({
   };
 
   return (
-    <section id="top" className="border-b border-zinc-200 bg-[#FAFAFA] overflow-x-clip">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80">
+    <section id="top" className="border-b border-[var(--line)] bg-[var(--canvas)] overflow-x-clip">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)]">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -207,12 +209,12 @@ export default function HeroSection({
             variants={heroStackVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 relative px-6 sm:px-10 py-10 lg:py-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-200 architectural-dot-grid hero-luminous-mesh"
+            className="lg:col-span-7 relative px-6 sm:px-10 py-10 lg:py-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--line)] architectural-dot-grid hero-luminous-mesh"
           >
             <div className="relative">
               <motion.p
                 variants={heroItemVariants}
-                className="text-xs font-medium text-zinc-600 tracking-wide mb-5 flex flex-wrap items-center gap-x-2 gap-y-1"
+                className="text-xs font-medium text-[var(--muted)] tracking-wide mb-5 flex flex-wrap items-center gap-x-2 gap-y-1"
               >
                 <span className="whitespace-nowrap font-mono font-semibold text-indigo-700">
                   {projectRepo ?? 'logos-mcp'}
@@ -220,36 +222,36 @@ export default function HeroSection({
                 <span aria-hidden="true" className="text-zinc-300">·</span>
                 <span className="whitespace-nowrap">Model Context Protocol 2025-03-26</span>
                 <span aria-hidden="true" className="text-zinc-300">·</span>
-                <span className="whitespace-nowrap text-emerald-700 font-medium">94% fewer tokens</span>
+                <span className="whitespace-nowrap text-emerald-700 font-medium">{t('hero.badge')}</span>
               </motion.p>
 
               <motion.h1
                 variants={heroItemVariants}
-                className="font-display text-[clamp(2.25rem,4.1vw,3.65rem)] leading-[1.04] font-semibold tracking-tight text-zinc-950 text-balance max-w-2xl"
+                className="font-display text-[clamp(2.25rem,4.1vw,3.65rem)] leading-[1.04] font-semibold tracking-tight text-[var(--ink)] text-balance max-w-2xl"
               >
-                15,019 SVG logos for AI agents,{' '}
+                {t('hero.h1a')}{' '}
                 <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-emerald-600 bg-clip-text text-transparent">
-                  without burning your context.
+                  {t('hero.h1b')}
                 </span>
               </motion.h1>
 
               <motion.p
                 variants={heroItemVariants}
-                className="mt-5 text-[15px] sm:text-base leading-relaxed text-zinc-600 max-w-xl"
+                className="mt-5 text-[15px] sm:text-base leading-relaxed text-[var(--muted)] max-w-xl"
               >
-                A zero-dependency{' '}
+                {t('hero.leadBefore')}{' '}
                 <code className="font-mono text-[13px] text-indigo-700 bg-indigo-50/80 border border-indigo-200/80 px-1.5 py-0.5 rounded">
                   npx
                 </code>{' '}
-                MCP server built for Claude Code and OpenCode. Searches locally in under 2ms, returns pipe-delimited TSV instead of bloated JSON, and writes minified SVGs straight to disk so raw XML never touches your prompt window.
+                {t('hero.leadAfter')}
               </motion.p>
 
               {/* Tactile Quick Command Bar */}
               <motion.div
                 variants={heroItemVariants}
-                className="mt-8 bg-white/95 backdrop-blur-xs border border-zinc-200/90 hover:border-indigo-300/80 rounded-lg overflow-hidden shadow-[0_2px_10px_rgba(79,70,229,0.06)] transition-colors duration-200"
+                dir="ltr" className="chamfer-corner mt-8 bg-[var(--surface)] backdrop-blur-xs border border-[var(--line-soft)] hover:border-indigo-300/80 rounded-lg overflow-hidden shadow-[0_2px_10px_rgba(79,70,229,0.06)] transition-colors duration-200"
               >
-                <div className="flex items-center justify-between border-b border-zinc-200 px-3 py-2 bg-zinc-50/90">
+                <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2 bg-[var(--subtle)]">
                   <div
                     className="relative flex items-center gap-1"
                     role="tablist"
@@ -268,7 +270,7 @@ export default function HeroSection({
                             setCopied(false);
                           }}
                           className={`relative px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                            active ? 'text-white' : 'text-zinc-600 hover:text-zinc-950'
+                            active ? 'text-white' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                           }`}
                         >
                           {active && (
@@ -283,7 +285,7 @@ export default function HeroSection({
                       );
                     })}
                   </div>
-                  <span className="hidden sm:inline text-xs font-mono text-zinc-500">
+                  <span className="hidden sm:inline text-xs font-mono text-[var(--muted2)]">
                     stdio · 0 deps · &lt;40ms
                   </span>
                 </div>
@@ -295,7 +297,7 @@ export default function HeroSection({
                       <span className="text-indigo-700 font-medium">{currentCmd.prefix}</span>{' '}
                       <span className="text-emerald-700 font-semibold">{currentCmd.target}</span>
                       {currentCmd.args ? (
-                        <span className="text-zinc-700"> {currentCmd.args}</span>
+                        <span className="text-[var(--ink-soft)]"> {currentCmd.args}</span>
                       ) : null}
                     </code>
                   </div>
@@ -303,7 +305,7 @@ export default function HeroSection({
                     type="button"
                     onClick={handleCopy}
                     aria-label={`Copy ${currentCmd.label} install command`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-indigo-400 shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:border-indigo-400 shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       {copied ? (
@@ -334,7 +336,7 @@ export default function HeroSection({
                     </AnimatePresence>
                   </button>
                 </div>
-                <div className="px-4 py-2 border-t border-zinc-100 bg-zinc-50/60 text-xs text-zinc-500">
+                <div className="px-4 py-2 border-t border-[var(--line)] bg-[var(--subtle)] text-xs text-[var(--muted2)]">
                   {currentCmd.hint}
                 </div>
               </motion.div>
@@ -357,7 +359,7 @@ export default function HeroSection({
               </a>
               <a
                 href="#setup"
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-zinc-800 hover:text-zinc-950 border border-zinc-200 bg-white hover:border-indigo-300 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.985] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] border border-[var(--line)] bg-[var(--surface)] hover:border-indigo-300 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.985] whitespace-nowrap shrink-0"
               >
                 <span>Claude Code &amp; OpenCode Guide</span>
               </a>
@@ -365,11 +367,11 @@ export default function HeroSection({
                 type="button"
                 onClick={onOpenQuickSearch}
                 aria-label="Open quick logo search palette"
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium text-zinc-700 hover:text-indigo-700 border border-zinc-200 bg-white/90 hover:bg-indigo-50/50 hover:border-indigo-300 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.985] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium text-[var(--ink-soft)] hover:text-indigo-700 border border-[var(--line)] bg-[var(--surface)] hover:bg-indigo-50/50 hover:border-indigo-300 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.985] whitespace-nowrap shrink-0"
               >
                 <Search className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
                 <span>Quick Find</span>
-                <kbd className="font-mono text-[11px] text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded leading-none">
+                <kbd className="font-mono text-[11px] text-[var(--muted2)] bg-[var(--subtle2)] border border-[var(--line)] px-1.5 py-0.5 rounded leading-none">
                   ⌘K
                 </kbd>
               </button>
@@ -377,17 +379,17 @@ export default function HeroSection({
           </motion.div>
 
           {/* Right 5 columns: Live MCP Token Pipeline Visualizer + Interactive 5x4 Specimen Matrix */}
-          <div className="lg:col-span-5 bg-white flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[var(--surface)] flex flex-col justify-between">
             {/* Top Bar: Pipeline Title + Mode Selector + Auto-cycle Control */}
-            <div className="px-5 py-3.5 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2 bg-zinc-50/70">
+            <div className="px-5 py-3.5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2 bg-[var(--subtle)]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-zinc-950">Live MCP Pipeline</span>
+                <span className="text-xs font-semibold text-[var(--ink)]">Live MCP Pipeline</span>
                 <button
                   type="button"
                   onClick={() => setAutoCycle((v) => !v)}
                   aria-label={autoCycle ? 'Pause live logo showcase' : 'Play live logo showcase'}
                   aria-pressed={autoCycle}
-                  className="inline-flex items-center justify-center w-6 h-6 rounded border border-zinc-200 bg-white text-zinc-600 hover:text-indigo-700 hover:border-indigo-300 transition-colors"
+                  className="inline-flex items-center justify-center w-6 h-6 rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-indigo-700 hover:border-indigo-300 transition-colors"
                 >
                   {autoCycle ? (
                     <Pause className="w-3 h-3" aria-hidden="true" />
@@ -398,7 +400,7 @@ export default function HeroSection({
               </div>
 
               <div
-                className="inline-flex items-center gap-0.5 p-0.5 bg-zinc-200/75 rounded-md"
+                className="inline-flex items-center gap-0.5 p-0.5 bg-[var(--subtle2)]/75 rounded-md"
                 role="group"
                 aria-label="Preview MCP delivery mode"
               >
@@ -411,14 +413,14 @@ export default function HeroSection({
                       onClick={() => setFlowMode(m.id)}
                       aria-pressed={active}
                       className={`relative px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
-                        active ? 'text-zinc-950' : 'text-zinc-600 hover:text-zinc-950'
+                        active ? 'text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="heroFlowMode"
                           transition={{ type: 'spring', stiffness: 520, damping: 38 }}
-                          className="absolute inset-0 bg-white rounded shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
+                          className="absolute inset-0 bg-[var(--surface)] rounded shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
                         />
                       )}
                       <span className="relative z-10">{m.label}</span>
@@ -430,7 +432,7 @@ export default function HeroSection({
 
             {/* Dramatic Dark-Canvas Animated MCP Flow Visual */}
             <div
-              className="px-5 py-4 bg-[#0B1120] text-zinc-100 border-b border-zinc-200"
+              dir="ltr" className="chamfer-corner px-5 py-4 bg-[#0B1120] text-zinc-100 border-b border-[var(--line)]"
               data-testid="hero-pipeline-visualizer"
             >
               <div className="flex items-center justify-between gap-3">
@@ -475,7 +477,7 @@ export default function HeroSection({
                   type="button"
                   onClick={() => onInspectSlug(activeSpecimen.slug)}
                   aria-label={`Open full inspector for ${activeSpecimen.slug}`}
-                  className="group relative w-14 h-14 rounded-lg bg-white p-2.5 flex items-center justify-center shrink-0 shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_4px_14px_rgba(79,70,229,0.28)] hover:scale-105 transition-transform duration-150"
+                  className="group relative w-14 h-14 rounded-lg bg-[var(--surface)] p-2.5 flex items-center justify-center shrink-0 shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_4px_14px_rgba(79,70,229,0.28)] hover:scale-105 transition-transform duration-150"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.img
@@ -509,7 +511,7 @@ export default function HeroSection({
               variants={specimenMatrixVariants}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-5 divide-x divide-y divide-zinc-200/80 border-b border-zinc-200 flex-1"
+              className="grid grid-cols-5 divide-x divide-y divide-[var(--line)]/80 border-b border-[var(--line)] flex-1"
               onMouseEnter={() => setIsMatrixHovered(true)}
               onMouseLeave={() => setIsMatrixHovered(false)}
             >
@@ -532,7 +534,7 @@ export default function HeroSection({
                     onClick={() => onInspectSlug(item.slug)}
                     aria-label={`Inspect ${item.slug} SVG logo`}
                     className={`group relative aspect-square flex items-center justify-center p-3.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-indigo-600 ${
-                      isSelected ? itemTheme.softBg : 'bg-white hover:bg-zinc-50'
+                      isSelected ? itemTheme.softBg : 'bg-[var(--surface)] hover:bg-[var(--subtle)]'
                     }`}
                   >
                     {isSelected && (
@@ -558,7 +560,7 @@ export default function HeroSection({
                       width={32}
                       height={32}
                       referrerPolicy="no-referrer"
-                      className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-150 ${
+                      className={`logo-plate w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-150 ${
                         isSelected ? 'scale-110' : 'group-hover:scale-110'
                       }`}
                     />
@@ -568,16 +570,16 @@ export default function HeroSection({
             </motion.div>
 
             {/* Active Specimen Readout Bar */}
-            <div className="px-5 py-3.5 bg-zinc-50/80 flex items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[var(--subtle)] flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-sm font-medium text-zinc-950">
+                <div className="flex items-center gap-2 text-sm font-medium text-[var(--ink)]">
                   <span className="font-mono truncate">{activeSpecimen.slug}.svg</span>
                   <span className="text-zinc-300" aria-hidden="true">/</span>
                   <span className={`text-xs font-medium truncate ${activeTheme.accentText}`}>
                     {activeSpecimen.categoryName}
                   </span>
                 </div>
-                <p className="text-xs font-mono text-zinc-500 mt-0.5 tabular-nums truncate">
+                <p className="text-xs font-mono text-[var(--muted2)] mt-0.5 tabular-nums truncate">
                   Click any mark to inspect SVG &amp; MCP snippet
                 </p>
               </div>
@@ -586,7 +588,7 @@ export default function HeroSection({
                   type="button"
                   onClick={handleCopySpecimenCdn}
                   aria-label={`Copy CDN URL for ${activeSpecimen.slug}`}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-indigo-400 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] bg-[var(--surface)] border border-[var(--line)] hover:border-indigo-400 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap"
                 >
                   {copiedCdn ? (
                     <>
@@ -614,7 +616,7 @@ export default function HeroSection({
         </div>
 
         {/* Full-Width 4-Column Color-Accented Quantitative Proof Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-zinc-200 divide-y lg:divide-y-0 divide-x divide-zinc-200 bg-white">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--line)] divide-y lg:divide-y-0 divide-x divide-[var(--line)] bg-[var(--surface)]">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -622,11 +624,11 @@ export default function HeroSection({
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative px-6 sm:px-8 py-6 hover:bg-indigo-50/35 transition-colors"
           >
-            <div className="w-8 h-[3px] rounded-full bg-indigo-600 mb-3" aria-hidden="true" />
+            <div className="w-8 h-[3px] -skew-x-12 bg-indigo-600 mb-3" aria-hidden="true" />
             <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-indigo-700 tabular-nums">
               {total.toLocaleString()}
             </p>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Indexed SVG logos · {icons.toLocaleString()} icons, {wordmarks.toLocaleString()} wordmarks
             </p>
           </motion.div>
@@ -638,11 +640,11 @@ export default function HeroSection({
             transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="relative px-6 sm:px-8 py-6 hover:bg-sky-50/40 transition-colors"
           >
-            <div className="w-8 h-[3px] rounded-full bg-sky-600 mb-3" aria-hidden="true" />
+            <div className="w-8 h-[3px] -skew-x-12 bg-sky-600 mb-3" aria-hidden="true" />
             <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-sky-700 tabular-nums">
               {categoryCount}
             </p>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Verified categories in a 191.6 KB local index
             </p>
           </motion.div>
@@ -654,11 +656,11 @@ export default function HeroSection({
             transition={{ duration: 0.3, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative px-6 sm:px-8 py-6 hover:bg-emerald-50/40 transition-colors"
           >
-            <div className="w-8 h-[3px] rounded-full bg-emerald-600 mb-3" aria-hidden="true" />
+            <div className="w-8 h-[3px] -skew-x-12 bg-emerald-600 mb-3" aria-hidden="true" />
             <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-emerald-700 tabular-nums">
               94%
             </p>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Average token reduction vs naive SVG MCP servers
             </p>
           </motion.div>
@@ -670,11 +672,11 @@ export default function HeroSection({
             transition={{ duration: 0.3, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="relative px-6 sm:px-8 py-6 hover:bg-amber-50/40 transition-colors"
           >
-            <div className="w-8 h-[3px] rounded-full bg-amber-500 mb-3" aria-hidden="true" />
+            <div className="w-8 h-[3px] -skew-x-12 bg-amber-500 mb-3" aria-hidden="true" />
             <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-amber-700 tabular-nums">
               0 deps
             </p>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               Pure Node.js ESM · &lt;40ms cold start via npx
             </p>
           </motion.div>
@@ -682,7 +684,7 @@ export default function HeroSection({
 
         {/* Continuous Hardware-Accelerated Real Brand Logo Ribbon (Marquee) */}
         <div
-          className="marquee-container border-t border-zinc-200 bg-[#FAFAFA] py-3.5 overflow-hidden marquee-edge-mask"
+          className="marquee-container border-t border-[var(--line)] bg-[var(--canvas)] py-3.5 overflow-hidden marquee-edge-mask"
           aria-label="Featured indexed brand marks"
         >
           <div className="marquee-track items-center gap-3">
@@ -692,7 +694,7 @@ export default function HeroSection({
                 type="button"
                 onClick={() => onInspectSlug(brand.slug)}
                 aria-label={`Inspect ${brand.label} SVG logo`}
-                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white border border-zinc-200/90 hover:border-indigo-300 hover:shadow-[0_2px_6px_rgba(79,70,229,0.08)] transition-all duration-150 shrink-0"
+                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] hover:border-indigo-300 hover:shadow-[0_2px_6px_rgba(79,70,229,0.08)] transition-all duration-150 shrink-0"
               >
                 <img
                   src={`/sample-logos/${brand.slug}.svg`}
@@ -700,9 +702,9 @@ export default function HeroSection({
                   width={18}
                   height={18}
                   referrerPolicy="no-referrer"
-                  className="w-4 h-4 object-contain transition-transform duration-150 group-hover:scale-110"
+                  className="logo-plate w-4 h-4 object-contain transition-transform duration-150 group-hover:scale-110"
                 />
-                <span className="font-mono text-xs text-zinc-700 group-hover:text-zinc-950 whitespace-nowrap">
+                <span className="font-mono text-xs text-[var(--ink-soft)] group-hover:text-[var(--ink)] whitespace-nowrap">
                   {brand.label}
                 </span>
               </button>

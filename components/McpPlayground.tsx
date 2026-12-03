@@ -1,5 +1,7 @@
 'use client';
 
+import { usePreferences } from '@/components/PreferencesProvider';
+
 import { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Play, Terminal } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -39,6 +41,7 @@ const TOOL_TABS: Array<{ id: PlaygroundTool; label: string; summary: string }> =
 ];
 
 export default function McpPlayground() {
+  const { t } = usePreferences();
   const [tool, setTool] = useState<PlaygroundTool>('search_logos');
 
   const [query, setQuery] = useState('claude');
@@ -226,8 +229,8 @@ export default function McpPlayground() {
   };
 
   return (
-    <section id="playground" className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA]">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+    <section id="playground" className="scroll-mt-16 border-b border-[var(--line)] bg-[var(--canvas)]">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-14 lg:py-20">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -242,16 +245,11 @@ export default function McpPlayground() {
           +
         </span>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-zinc-200">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[var(--line)]">
           <div>
-            <p className="text-xs font-mono font-medium text-indigo-600 mb-2">03. Live MCP Console</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
-              Execute real JSON-RPC 2.0 calls against{' '}
-              <code className="font-mono text-xl sm:text-2xl text-indigo-600">/api/mcp</code>
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
-              Test every tool live and inspect the exact wire response alongside measured token savings versus a naive JSON/XML MCP server.
-            </p>
+            <p className="angle-tag text-xs font-mono font-medium text-indigo-600 mb-2">{t('playground.tag')}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)] text-balance">{t('playground.title')}</h2>
+            <p className="mt-2 text-sm text-[var(--muted)] max-w-2xl">{t('playground.lead')}</p>
           </div>
           <a
             href="/api/mcp"
@@ -277,7 +275,7 @@ export default function McpPlayground() {
                 className={`relative px-3.5 py-2 text-xs font-mono font-medium rounded-md border transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 ${
                   active
                     ? 'text-white border-indigo-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_6px_rgba(79,70,229,0.22)]'
-                    : 'bg-white text-zinc-700 border-zinc-200 hover:border-indigo-300 hover:text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.03)]'
+                    : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--line)] hover:border-indigo-300 hover:text-[var(--ink)] shadow-[0_1px_2px_rgba(9,9,11,0.03)]'
                 }`}
               >
                 {active && (
@@ -294,20 +292,20 @@ export default function McpPlayground() {
         </div>
 
         {/* Console Split Grid */}
-        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 border border-zinc-200 rounded-lg overflow-hidden bg-white shadow-[0_2px_10px_rgba(9,9,11,0.04)]">
+        <div className="chamfer-corner mt-5 grid grid-cols-1 lg:grid-cols-12 border border-[var(--line)] rounded-lg overflow-hidden bg-[var(--surface)] shadow-[0_2px_10px_rgba(9,9,11,0.04)]">
           {/* Left 5 cols: Parameter Form + Request Preview */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               runCall();
             }}
-            className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-zinc-200 flex flex-col justify-between gap-6"
+            className="lg:col-span-5 p-6 border-b lg:border-b-0 lg:border-r border-[var(--line)] flex flex-col justify-between gap-6"
           >
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-sm font-semibold text-zinc-950">{tool}</p>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="font-mono text-sm font-semibold text-[var(--ink)]">{tool}</p>
+                  <p className="text-xs text-[var(--muted2)] mt-0.5">
                     {TOOL_TABS.find((t) => t.id === tool)?.summary}
                   </p>
                 </div>
@@ -315,7 +313,7 @@ export default function McpPlayground() {
                   type="button"
                   onClick={handleCopyCurl}
                   aria-label="Copy curl command for this MCP call"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.03)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:border-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.03)] transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
                 >
                   {copiedCurl ? (
                     <>
@@ -334,7 +332,7 @@ export default function McpPlayground() {
               {tool === 'search_logos' && (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="pg-query" className="block text-xs font-medium text-zinc-700 mb-1">
+                    <label htmlFor="pg-query" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                       query
                     </label>
                     <input
@@ -343,10 +341,10 @@ export default function McpPlayground() {
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="e.g. claude, stripe, postgres"
-                      className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600 transition-colors"
+                      className="w-full px-3 py-2 text-sm font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600 transition-colors"
                     />
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-zinc-500">Try:</span>
+                      <span className="text-[11px] text-[var(--muted2)]">Try:</span>
                       {['claude', 'stripe', 'postgres', 'vercel'].map((preset) => (
                         <button
                           key={preset}
@@ -370,7 +368,7 @@ export default function McpPlayground() {
                           className={`px-2 py-0.5 text-[11px] font-mono rounded border transition-colors ${
                             query === preset
                               ? 'border-indigo-300 bg-indigo-50 text-indigo-700 font-medium'
-                              : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-indigo-300 hover:text-indigo-700'
+                              : 'border-[var(--line)] bg-[var(--subtle)] text-[var(--muted)] hover:border-indigo-300 hover:text-indigo-700'
                           }`}
                         >
                           {preset}
@@ -380,14 +378,14 @@ export default function McpPlayground() {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="pg-cat" className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label htmlFor="pg-cat" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                         category (optional)
                       </label>
                       <select
                         id="pg-cat"
                         value={searchCat}
                         onChange={(e) => setSearchCat(e.target.value)}
-                        className="w-full px-3 py-2 text-xs font-mono border border-zinc-200 rounded-md bg-white focus:outline-none focus:border-indigo-600"
+                        className="w-full px-3 py-2 text-xs font-mono border border-[var(--line)] rounded-md bg-[var(--surface)] focus:outline-none focus:border-indigo-600"
                       >
                         <option value="">All categories</option>
                         <option value="ai">ai · AI &amp; ML</option>
@@ -400,7 +398,7 @@ export default function McpPlayground() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="pg-limit" className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label htmlFor="pg-limit" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                         limit (1–30)
                       </label>
                       <input
@@ -410,7 +408,7 @@ export default function McpPlayground() {
                         max={30}
                         value={searchLimit}
                         onChange={(e) => setSearchLimit(Number(e.target.value))}
-                        className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600 tabular-nums"
+                        className="w-full px-3 py-2 text-sm font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600 tabular-nums"
                       />
                     </div>
                   </div>
@@ -420,7 +418,7 @@ export default function McpPlayground() {
               {tool === 'get_logo' && (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="pg-slug" className="block text-xs font-medium text-zinc-700 mb-1">
+                    <label htmlFor="pg-slug" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                       slug
                     </label>
                     <input
@@ -429,12 +427,12 @@ export default function McpPlayground() {
                       value={slug}
                       onChange={(e) => setSlug(e.target.value)}
                       placeholder="e.g. github, claude, stripe"
-                      className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3 py-2 text-sm font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600"
                     />
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-zinc-700 mb-1">mode</span>
-                    <div className="grid grid-cols-4 gap-1 p-1 bg-zinc-100 rounded-md border border-zinc-200/80">
+                    <span className="block text-xs font-medium text-[var(--ink-soft)] mb-1">mode</span>
+                    <div className="grid grid-cols-4 gap-1 p-1 bg-[var(--subtle2)] rounded-md border border-[var(--line-soft)]">
                       {(['url', 'save', 'component', 'svg'] as const).map((m) => (
                         <button
                           key={m}
@@ -443,8 +441,8 @@ export default function McpPlayground() {
                           aria-pressed={logoMode === m}
                           className={`py-1.5 text-xs font-mono font-medium rounded transition-colors ${
                             logoMode === m
-                              ? 'bg-zinc-950 text-white'
-                              : 'text-zinc-600 hover:text-zinc-950'
+                              ? 'bg-[var(--inverse)] text-white'
+                              : 'text-[var(--muted)] hover:text-[var(--ink)]'
                           }`}
                         >
                           {m}
@@ -454,7 +452,7 @@ export default function McpPlayground() {
                   </div>
                   {logoMode === 'save' && (
                     <div>
-                      <label htmlFor="pg-savepath" className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label htmlFor="pg-savepath" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                         savePath (confined to workspace)
                       </label>
                       <input
@@ -462,7 +460,7 @@ export default function McpPlayground() {
                         type="text"
                         value={savePath}
                         onChange={(e) => setSavePath(e.target.value)}
-                        className="w-full px-3 py-2 text-xs font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600"
+                        className="w-full px-3 py-2 text-xs font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600"
                       />
                     </div>
                   )}
@@ -471,7 +469,7 @@ export default function McpPlayground() {
 
               {tool === 'get_logos_batch' && (
                 <div>
-                  <label htmlFor="pg-batch" className="block text-xs font-medium text-zinc-700 mb-1">
+                  <label htmlFor="pg-batch" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                     slugs (comma-separated, up to 25)
                   </label>
                   <textarea
@@ -479,7 +477,7 @@ export default function McpPlayground() {
                     rows={3}
                     value={batchSlugs}
                     onChange={(e) => setBatchSlugs(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600"
+                    className="w-full px-3 py-2 text-xs font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               )}
@@ -487,14 +485,14 @@ export default function McpPlayground() {
               {tool === 'browse_category' && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="pg-bcat" className="block text-xs font-medium text-zinc-700 mb-1">
+                    <label htmlFor="pg-bcat" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                       category
                     </label>
                     <select
                       id="pg-bcat"
                       value={browseCat}
                       onChange={(e) => setBrowseCat(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-mono border border-zinc-200 rounded-md bg-white focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3 py-2 text-xs font-mono border border-[var(--line)] rounded-md bg-[var(--surface)] focus:outline-none focus:border-indigo-600"
                     >
                       <option value="ai">ai · AI &amp; ML (144)</option>
                       <option value="lang">lang · Languages (161)</option>
@@ -507,7 +505,7 @@ export default function McpPlayground() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="pg-bpage" className="block text-xs font-medium text-zinc-700 mb-1">
+                    <label htmlFor="pg-bpage" className="block text-xs font-medium text-[var(--ink-soft)] mb-1">
                       page
                     </label>
                     <input
@@ -516,22 +514,22 @@ export default function McpPlayground() {
                       min={1}
                       value={browsePage}
                       onChange={(e) => setBrowsePage(Math.max(1, Number(e.target.value)))}
-                      className="w-full px-3 py-2 text-sm font-mono border border-zinc-200 rounded-md focus:outline-none focus:border-indigo-600 tabular-nums"
+                      className="w-full px-3 py-2 text-sm font-mono border border-[var(--line)] rounded-md focus:outline-none focus:border-indigo-600 tabular-nums"
                     />
                   </div>
                 </div>
               )}
 
               {(tool === 'list_categories' || tool === 'tools_list') && (
-                <p className="text-xs text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-md p-3">
+                <p className="text-xs text-[var(--muted)] bg-[var(--subtle)] border border-[var(--line)] rounded-md p-3">
                   No input arguments required. Run directly to inspect the exact compact output and token footprint.
                 </p>
               )}
 
               {/* Compact JSON-RPC Request Preview */}
               <div>
-                <p className="text-[11px] font-mono text-zinc-500 mb-1.5">JSON-RPC 2.0 Request</p>
-                <pre className="p-3 rounded-md bg-zinc-50 border border-zinc-200 font-mono text-[11px] text-zinc-700 overflow-x-auto leading-relaxed">
+                <p className="text-[11px] font-mono text-[var(--muted2)] mb-1.5">JSON-RPC 2.0 Request</p>
+                <pre className="p-3 rounded-md bg-[var(--subtle)] border border-[var(--line)] font-mono text-[11px] text-[var(--ink-soft)] overflow-x-auto leading-relaxed">
                   <code>{JSON.stringify(buildPayload(), null, 2)}</code>
                 </pre>
               </div>

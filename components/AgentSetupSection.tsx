@@ -1,5 +1,7 @@
 'use client';
 
+import { usePreferences } from '@/components/PreferencesProvider';
+
 import { useState, useSyncExternalStore } from 'react';
 import {
   Check,
@@ -45,7 +47,7 @@ function CopyButton({
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
         dark
           ? 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:text-white hover:border-zinc-500'
-          : 'border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)]'
+          : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:border-zinc-400 shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)]'
       }`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -123,6 +125,7 @@ export default function AgentSetupSection({
 }: {
   projectRepoUrl?: string | null;
 }) {
+  const { t } = usePreferences();
   const [client, setClient] = useState<ClientTarget>('claude-code');
   const [transport, setTransport] = useState<TransportMode>('stdio');
   const origin = useSyncExternalStore(
@@ -249,8 +252,8 @@ npx -y logos-mcp --http 3333`;
   const showTransportToggle = client !== 'package-files' && client !== 'repository';
 
   return (
-    <section id="setup" className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA]">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+    <section id="setup" className="scroll-mt-16 border-b border-[var(--line)] bg-[var(--canvas)]">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-14 lg:py-20">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -265,32 +268,20 @@ npx -y logos-mcp --http 3333`;
           +
         </span>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-zinc-200">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--line)]">
           <div>
-            <p className="text-xs font-mono font-medium text-indigo-600 mb-2">01. Agent Setup</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
-              Install in one command for Claude Code and OpenCode
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
-              Run locally via{' '}
-              <code className="font-mono text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-200/70 px-1.5 py-0.5 rounded">
-                npx
-              </code>{' '}
-              for zero-token disk saving, or point directly to this server&apos;s live Streamable HTTP endpoint at{' '}
-              <code className="font-mono text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-200/70 px-1.5 py-0.5 rounded">
-                /api/mcp
-              </code>
-              .
-            </p>
+            <p className="angle-tag text-xs font-mono font-medium text-indigo-600 mb-2">{t('setup.tag')}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)] text-balance">{t('setup.title')}</h2>
+            <p className="mt-2 text-sm text-[var(--muted)] max-w-2xl">{t('setup.lead')}</p>
           </div>
 
           <a
             href="/api/package"
             download="logos-mcp-1.1.0.tar.gz"
-            className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 self-start md:self-auto"
+            className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[var(--ink)] bg-[var(--surface)] border border-[var(--line)] hover:border-zinc-400 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <Download
-              className="w-4 h-4 text-zinc-600 transition-transform duration-150 group-hover:translate-y-0.5"
+              className="w-4 h-4 text-[var(--muted)] transition-transform duration-150 group-hover:translate-y-0.5"
               aria-hidden="true"
             />
             <span>Download .tar.gz Package</span>
@@ -300,7 +291,7 @@ npx -y logos-mcp --http 3333`;
         {/* Client Tabs + Transport Switch */}
         <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-zinc-100 rounded-lg border border-zinc-200/80"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[var(--subtle2)] rounded-lg border border-[var(--line-soft)]"
             role="tablist"
             aria-label="MCP client setup"
           >
@@ -320,14 +311,14 @@ npx -y logos-mcp --http 3333`;
                   aria-selected={active}
                   onClick={() => handleSelectClient(tab.id)}
                   className={`relative px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    active ? 'text-zinc-950' : 'text-zinc-600 hover:text-zinc-950'
+                    active ? 'text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="setupClientTab"
                       transition={{ type: 'spring', stiffness: 520, damping: 38 }}
-                      className="absolute inset-0 bg-white rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
+                      className="absolute inset-0 bg-[var(--surface)] rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -338,7 +329,7 @@ npx -y logos-mcp --http 3333`;
 
           {showTransportToggle && (
             <div
-              className="inline-flex items-center gap-1 p-1 bg-zinc-100 rounded-lg border border-zinc-200/80 self-start lg:self-auto"
+              className="inline-flex items-center gap-1 p-1 bg-[var(--subtle2)] rounded-lg border border-[var(--line-soft)] self-start lg:self-auto"
               role="group"
               aria-label="Transport mode"
             >
@@ -348,8 +339,8 @@ npx -y logos-mcp --http 3333`;
                 aria-pressed={transport === 'stdio'}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 ${
                   transport === 'stdio'
-                    ? 'bg-zinc-950 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
-                    : 'text-zinc-600 hover:text-zinc-950'
+                    ? 'bg-[var(--inverse)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -362,7 +353,7 @@ npx -y logos-mcp --http 3333`;
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 ${
                   transport === 'http'
                     ? 'bg-indigo-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
-                    : 'text-zinc-600 hover:text-zinc-950'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -373,7 +364,7 @@ npx -y logos-mcp --http 3333`;
         </div>
 
         {/* Active Setup Panel */}
-        <div className="mt-6 bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
+        <div className="mt-6 bg-[var(--surface)] border border-[var(--line)] rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${client}-${transport}`}
@@ -383,15 +374,15 @@ npx -y logos-mcp --http 3333`;
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             >
           {client === 'claude-code' && (
-            <div className="divide-y divide-zinc-200">
+            <div className="divide-y divide-[var(--line)]">
               {transport === 'stdio' ? (
                 <>
                   <div className="p-6">
                     <div className="mb-3">
-                      <h3 className="text-sm font-semibold text-zinc-950">
+                      <h3 className="text-sm font-semibold text-[var(--ink)]">
                         Project-scoped Claude Code registration
                       </h3>
-                      <p className="text-xs text-zinc-500 mt-0.5">
+                      <p className="text-xs text-[var(--muted2)] mt-0.5">
                         Enables all 5 tools including zero-context{' '}
                         <code className="font-mono">mode=&quot;save&quot;</code> direct SVG writes into your repository.
                       </p>
@@ -407,10 +398,10 @@ npx -y logos-mcp --http 3333`;
 
                   <div className="p-6">
                     <div className="mb-3">
-                      <h3 className="text-sm font-semibold text-zinc-950">
+                      <h3 className="text-sm font-semibold text-[var(--ink)]">
                         Global user-scope installation
                       </h3>
-                      <p className="text-xs text-zinc-500 mt-0.5">
+                      <p className="text-xs text-[var(--muted2)] mt-0.5">
                         Makes all 15,019 logos available across every Claude Code session on your machine.
                       </p>
                     </div>
@@ -426,10 +417,10 @@ npx -y logos-mcp --http 3333`;
               ) : (
                 <div className="p-6">
                   <div className="mb-3">
-                    <h3 className="text-sm font-semibold text-zinc-950">
+                    <h3 className="text-sm font-semibold text-[var(--ink)]">
                       Connect Claude Code directly to this hosted MCP endpoint
                     </h3>
-                    <p className="text-xs text-zinc-500 mt-0.5">
+                    <p className="text-xs text-[var(--muted2)] mt-0.5">
                       Zero local install required. Uses Streamable HTTP JSON-RPC 2.0 at{' '}
                       <code className="font-mono">{mcpEndpoint}</code>.
                     </p>
@@ -449,12 +440,12 @@ npx -y logos-mcp --http 3333`;
           {client === 'opencode' && (
             <div className="p-6">
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-zinc-950">
+                <h3 className="text-sm font-semibold text-[var(--ink)]">
                   {transport === 'stdio'
                     ? 'Add local npx MCP server to opencode.json'
                     : 'Add remote HTTP MCP server to opencode.json'}
                 </h3>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-[var(--muted2)] mt-0.5">
                   Place in your project root <code className="font-mono">opencode.json</code> or{' '}
                   <code className="font-mono">~/.config/opencode/opencode.json</code>.
                 </p>
@@ -478,10 +469,10 @@ npx -y logos-mcp --http 3333`;
           {client === 'cursor' && (
             <div className="p-6">
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-zinc-950">
+                <h3 className="text-sm font-semibold text-[var(--ink)]">
                   Cursor, Windsurf, and Claude Desktop (<code className="font-mono">.mcp.json</code>)
                 </h3>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-[var(--muted2)] mt-0.5">
                   Standard MCP server declaration compatible with any JSON-RPC 2.0 MCP host.
                 </p>
               </div>
@@ -502,13 +493,13 @@ npx -y logos-mcp --http 3333`;
           )}
 
           {client === 'repository' && (
-            <div className="divide-y divide-zinc-200">
+            <div className="divide-y divide-[var(--line)]">
               <div className="p-6">
                 <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-zinc-950">
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">
                     Install from standalone .tar.gz archive (self-hosted or offline)
                   </h3>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[var(--muted2)] mt-0.5">
                     Downloads the zero-dependency <code className="font-mono">logos-mcp</code> package directly from this host and installs the global CLI binary.
                   </p>
                 </div>
@@ -524,10 +515,10 @@ npx -y logos-mcp --http 3333`;
 
               <div className="p-6">
                 <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-zinc-950">
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">
                     Clone repository &amp; run local MCP binary
                   </h3>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[var(--muted2)] mt-0.5">
                     Point Claude Code directly at the local ESM entrypoint without publishing to npm first.
                   </p>
                 </div>
@@ -543,10 +534,10 @@ npx -y logos-mcp --http 3333`;
 
               <div className="p-6">
                 <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-zinc-950">
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">
                     Run standalone local Streamable HTTP server
                   </h3>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[var(--muted2)] mt-0.5">
                     Exposes a local HTTP JSON-RPC 2.0 MCP server on port 3333 for multi-agent workflows.
                   </p>
                 </div>
@@ -564,8 +555,8 @@ npx -y logos-mcp --http 3333`;
 
           {client === 'package-files' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[340px]">
-              <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-zinc-50/60 p-4">
-                <p className="text-xs font-medium text-zinc-500 mb-3">
+              <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[var(--line)] bg-[var(--subtle)] p-4">
+                <p className="text-xs font-medium text-[var(--muted2)] mb-3">
                   Bundled npx Package Files (logos-mcp)
                 </p>
                 {loadingPkg ? (
@@ -583,8 +574,8 @@ npx -y logos-mcp --http 3333`;
                         onClick={() => setSelectedFile(f.path)}
                         className={`flex items-center justify-between gap-2 px-3 py-2 text-left text-xs rounded-md transition-colors ${
                           activePkgFile?.path === f.path
-                            ? 'bg-zinc-950 text-white'
-                            : 'text-zinc-700 hover:bg-zinc-200/60'
+                            ? 'bg-[var(--inverse)] text-white'
+                            : 'text-[var(--ink-soft)] hover:bg-[var(--subtle2)]/60'
                         }`}
                       >
                         <span className="inline-flex items-center gap-2 font-mono truncate">
@@ -627,15 +618,15 @@ npx -y logos-mcp --http 3333`;
 
         {/* Always-Visible Repository Installation Instruction Block with Copy to Clipboard */}
         {client !== 'repository' && (
-          <div className="mt-6 bg-white border border-zinc-200 rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
+          <div className="mt-6 bg-[var(--surface)] border border-[var(--line)] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
               <div className="flex items-start gap-2.5">
                 <GitBranch className="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-950">
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">
                     Repository &amp; Standalone Tarball Installation
                   </h3>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[var(--muted2)] mt-0.5">
                     Download the self-contained <code className="font-mono">.tar.gz</code> package directly from this server and register <code className="font-mono">logos-mcp</code> locally.
                   </p>
                 </div>

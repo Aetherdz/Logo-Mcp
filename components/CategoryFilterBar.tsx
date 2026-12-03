@@ -54,16 +54,16 @@ export default function CategoryFilterBar({
 
   return (
     <div
-      className="border-b border-zinc-200 bg-[#FAFAFA]"
+      className="border-b border-[var(--line)] bg-[var(--canvas)]"
       aria-label="Category filter bar"
       data-testid="category-filter-bar"
     >
-      <div className="max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-5">
+      <div className="max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
-          <p className="text-xs font-semibold text-zinc-800">
+          <p className="text-xs font-semibold text-[var(--ink-soft)]">
             Browse by Category
           </p>
-          <p className={`font-mono text-[11px] tabular-nums ${selectedCategory === 'all' ? 'text-zinc-500' : `${activeTheme.accentText} font-medium`}`}>
+          <p className={`font-mono text-[11px] tabular-nums ${selectedCategory === 'all' ? 'text-[var(--muted2)]' : `${activeTheme.accentText} font-medium`}`}>
             {selectedCategory === 'all'
               ? `All 20 categories · ${totalLogos.toLocaleString()} logos`
               : `Filtered: ${
@@ -89,7 +89,7 @@ export default function CategoryFilterBar({
                 className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full border transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                   active
                     ? `${theme.activeBorder} ${theme.activeText} shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(9,9,11,0.14)]`
-                    : `border-zinc-200 bg-white text-zinc-700 ${theme.hoverBorder} hover:text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.03)]`
+                    : `border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] ${theme.hoverBorder} hover:text-[var(--ink)] shadow-[0_1px_2px_rgba(9,9,11,0.03)]`
                 }`}
               >
                 {active && (

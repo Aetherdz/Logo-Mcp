@@ -1,5 +1,7 @@
 'use client';
 
+import { usePreferences } from '@/components/PreferencesProvider';
+
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
@@ -80,14 +82,14 @@ function CatalogSkeletonGrid() {
       aria-live="polite"
       aria-label="Loading matching logos"
       data-testid="catalog-skeleton-grid"
-      className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-zinc-200 rounded-lg overflow-hidden bg-white"
+      className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-[var(--line)] rounded-lg overflow-hidden bg-[var(--surface)]"
     >
       <span className="sr-only">Searching 15,019 logos…</span>
       {Array.from({ length: 24 }).map((_, idx) => (
         <div
           key={idx}
           aria-hidden="true"
-          className="p-5 border-r border-b border-zinc-200 bg-white flex flex-col items-center justify-between gap-3 h-[126px]"
+          className="p-5 border-r border-b border-[var(--line)] bg-[var(--surface)] flex flex-col items-center justify-between gap-3 h-[126px]"
         >
           <div className="h-12 w-full flex items-center justify-center">
             <div className="w-9 h-9 rounded-md skeleton-shimmer" />
@@ -111,6 +113,7 @@ export default function CatalogExplorer({
   onInspectSlug,
   onOpenQuickSearch,
 }: CatalogExplorerProps) {
+  const { t } = usePreferences();
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [internalCategory, setInternalCategory] = useState('all');
@@ -215,8 +218,8 @@ export default function CatalogExplorer({
   const hasActiveFilters = query !== '' || category !== 'all' || variant !== 'all';
 
   return (
-    <section id="catalog" className="scroll-mt-16 border-b border-zinc-200 bg-white">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+    <section id="catalog" className="scroll-mt-16 border-b border-[var(--line)] bg-[var(--surface)]">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-14 lg:py-20">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -231,21 +234,13 @@ export default function CatalogExplorer({
           +
         </span>
 
-        <div className="pb-8 border-b border-zinc-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="pb-8 border-b border-[var(--line)] flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-mono font-medium text-indigo-600 mb-2">04. Complete Catalog</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
-              Search all {totalLogos.toLocaleString()} indexed SVG logos
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
-              All {totalLogos.toLocaleString()} brand marks are indexed locally in a compact{' '}
-              <code className="font-mono text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-200/70 px-1.5 py-0.5 rounded">
-                191.6 KB
-              </code>{' '}
-              catalog. Click any logo to inspect its minified byte count, CDN URL, and MCP snippet.
-            </p>
+            <p className="angle-tag text-xs font-mono font-medium text-indigo-600 mb-2">{t('catalog.tag')}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)] text-balance">{t('catalog.title')}</h2>
+            <p className="mt-2 text-sm text-[var(--muted)] max-w-2xl">{t('catalog.lead')}</p>
           </div>
-          <p className="font-mono text-xs text-zinc-500 tabular-nums shrink-0">
+          <p className="font-mono text-xs text-[var(--muted2)] tabular-nums shrink-0">
             {loading
               ? 'Filtering catalog…'
               : `Showing ${items.length} of ${totalMatches.toLocaleString()} matches`}
@@ -276,14 +271,14 @@ export default function CatalogExplorer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search brands (e.g. claude, stripe, rust, notion)…"
-              className="w-full pl-10 pr-16 py-2.5 text-sm border border-zinc-200 rounded-md bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-indigo-600 transition-colors"
+              className="w-full pl-10 pr-16 py-2.5 text-sm border border-[var(--line)] rounded-md bg-[var(--canvas)] focus:bg-[var(--surface)] focus:outline-none focus:border-indigo-600 transition-colors"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear logo search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-900"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-[var(--ink)]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -292,7 +287,7 @@ export default function CatalogExplorer({
                 type="button"
                 onClick={onOpenQuickSearch}
                 aria-label="Open quick search command palette"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-[11px] text-zinc-500 hover:text-indigo-700 bg-white border border-zinc-200 hover:border-indigo-300 rounded transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted2)] hover:text-indigo-700 bg-[var(--surface)] border border-[var(--line)] hover:border-indigo-300 rounded transition-colors"
               >
                 ⌘K
               </button>
@@ -310,7 +305,7 @@ export default function CatalogExplorer({
                 setCategory(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-md bg-white text-zinc-900 focus:outline-none focus:border-indigo-600"
+              className="w-full px-3.5 py-2.5 text-sm border border-[var(--line)] rounded-md bg-[var(--surface)] text-[var(--ink)] focus:outline-none focus:border-indigo-600"
             >
               <option value="all">All 20 Categories ({totalLogos.toLocaleString()})</option>
               {categories.map((c) => (
@@ -323,7 +318,7 @@ export default function CatalogExplorer({
 
           <div className="md:col-span-3 flex justify-start md:justify-end">
             <div
-              className="inline-flex items-center gap-1 p-1 bg-zinc-100 rounded-md border border-zinc-200/80 w-full md:w-auto"
+              className="inline-flex items-center gap-1 p-1 bg-[var(--subtle2)] rounded-md border border-[var(--line-soft)] w-full md:w-auto"
               role="group"
               aria-label="Logo variant filter"
             >
@@ -344,8 +339,8 @@ export default function CatalogExplorer({
                   aria-pressed={variant === v.id}
                   className={`flex-1 md:flex-none px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
                     variant === v.id
-                      ? 'bg-white text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.08)]'
-                      : 'text-zinc-600 hover:text-zinc-950'
+                      ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[0_1px_2px_rgba(9,9,11,0.08)]'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {v.label}
@@ -358,7 +353,7 @@ export default function CatalogExplorer({
         {/* Interactive Quick Brand Filter Row */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick brand searches">
-            <span className="text-xs text-zinc-500 mr-1">Quick filter:</span>
+            <span className="text-xs text-[var(--muted2)] mr-1">Quick filter:</span>
             {QUICK_FILTER_BRANDS.map((brand) => {
               const active = query.toLowerCase() === brand;
               return (
@@ -369,8 +364,8 @@ export default function CatalogExplorer({
                   aria-pressed={active}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-zinc-950 text-white border-zinc-950'
-                      : 'bg-[#FAFAFA] text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950'
+                      ? 'bg-[var(--inverse)] text-white border-zinc-950'
+                      : 'bg-[var(--canvas)] text-[var(--muted)] border-[var(--line)] hover:border-zinc-400 hover:text-[var(--ink)]'
                   }`}
                 >
                   {brand}
@@ -400,11 +395,11 @@ export default function CatalogExplorer({
           {loading ? (
             <CatalogSkeletonGrid />
           ) : items.length === 0 ? (
-            <div className="border border-zinc-200 rounded-lg py-16 px-6 text-center bg-[#FAFAFA]">
-              <p className="text-sm font-medium text-zinc-900">
+            <div className="border border-[var(--line)] rounded-lg py-16 px-6 text-center bg-[var(--canvas)]">
+              <p className="text-sm font-medium text-[var(--ink)]">
                 No logos matched &quot;{query}&quot;
               </p>
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[var(--muted2)] mt-1">
                 Try a shorter brand slug or clear the active category filter.
               </p>
               <button
@@ -415,7 +410,7 @@ export default function CatalogExplorer({
                   setVariant('all');
                   setPage(1);
                 }}
-                className="mt-4 px-4 py-2 text-xs font-medium text-white bg-zinc-950 hover:bg-indigo-600 rounded-md shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors"
+                className="mt-4 px-4 py-2 text-xs font-medium text-white bg-[var(--inverse)] hover:bg-indigo-600 rounded-md shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors"
               >
                 Reset filters
               </button>
@@ -427,7 +422,7 @@ export default function CatalogExplorer({
               initial="hidden"
               animate="visible"
               data-testid="catalog-logo-grid"
-              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-zinc-200 rounded-lg overflow-visible bg-white"
+              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-[var(--line)] rounded-lg overflow-visible bg-[var(--surface)]"
             >
               {items.map((item) => {
                 const tileTheme = getCategoryTheme(item.category);
@@ -448,7 +443,7 @@ export default function CatalogExplorer({
                     onClick={() => onInspectSlug(item.slug)}
                     aria-label={`Inspect ${item.slug} logo`}
                     data-testid="catalog-logo-tile"
-                    className="group relative p-5 border-r border-b border-zinc-200 bg-white hover:z-20 hover:rounded-md hover:border-indigo-300/90 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(79,70,229,0.22),0_4px_12px_-4px_rgba(9,9,11,0.08)] transition-[background-color,border-color,box-shadow,border-radius] duration-150 flex flex-col items-center justify-between gap-3 text-center h-[126px] focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-indigo-600"
+                    className="group relative p-5 border-r border-b border-[var(--line)] bg-[var(--surface)] hover:z-20 hover:rounded-md hover:border-indigo-300/90 hover:bg-[var(--surface)] hover:shadow-[0_12px_28px_-8px_rgba(79,70,229,0.22),0_4px_12px_-4px_rgba(9,9,11,0.08)] transition-[background-color,border-color,box-shadow,border-radius] duration-150 flex flex-col items-center justify-between gap-3 text-center h-[126px] focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-indigo-600"
                   >
                     <ArrowUpRight
                       className="w-3.5 h-3.5 text-indigo-500 opacity-0 group-hover:opacity-100 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 absolute top-2.5 right-2.5"
@@ -462,14 +457,14 @@ export default function CatalogExplorer({
                         height={36}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="max-h-9 max-w-[90%] object-contain transition-transform duration-150 group-hover:scale-110"
+                        className="logo-plate max-h-9 max-w-[90%] object-contain transition-transform duration-150 group-hover:scale-110"
                       />
                     </div>
                     <div className="w-full min-w-0">
-                      <p className="font-mono text-xs font-medium text-zinc-900 group-hover:text-indigo-950 truncate">
+                      <p className="font-mono text-xs font-medium text-[var(--ink)] group-hover:text-indigo-950 truncate">
                         {item.slug}
                       </p>
-                      <p className="text-[11px] text-zinc-500 mt-0.5 truncate">
+                      <p className="text-[11px] text-[var(--muted2)] mt-0.5 truncate">
                         <span className={tileTheme.accentText}>{item.category}</span>
                         <span aria-hidden="true"> · </span>
                         <span>{item.variant === 'wordmark' ? 'wordmark' : 'icon'}</span>
@@ -485,7 +480,7 @@ export default function CatalogExplorer({
         {/* Pagination */}
         {!loading && totalPages > 1 && (
           <div className="mt-6 flex items-center justify-between gap-4">
-            <p className="text-xs font-mono text-zinc-500 tabular-nums">
+            <p className="text-xs font-mono text-[var(--muted2)] tabular-nums">
               Page {page} of {totalPages.toLocaleString()}
             </p>
             <div className="inline-flex items-center gap-2">
@@ -493,7 +488,7 @@ export default function CatalogExplorer({
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-zinc-200 rounded-md bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.03)] disabled:opacity-40 transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-[var(--line)] rounded-md bg-[var(--surface)] text-[var(--ink-soft)] hover:border-zinc-400 hover:text-[var(--ink)] shadow-[0_1px_2px_rgba(9,9,11,0.03)] disabled:opacity-40 transition-all active:scale-[0.98]"
               >
                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Previous</span>
@@ -502,7 +497,7 @@ export default function CatalogExplorer({
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-zinc-200 rounded-md bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 shadow-[0_1px_2px_rgba(9,9,11,0.03)] disabled:opacity-40 transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-[var(--line)] rounded-md bg-[var(--surface)] text-[var(--ink-soft)] hover:border-zinc-400 hover:text-[var(--ink)] shadow-[0_1px_2px_rgba(9,9,11,0.03)] disabled:opacity-40 transition-all active:scale-[0.98]"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

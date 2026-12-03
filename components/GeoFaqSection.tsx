@@ -1,16 +1,19 @@
 'use client';
 
+import { usePreferences } from '@/components/PreferencesProvider';
+
 import { useState } from 'react';
 import { ChevronDown, FileText } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { GEO_FAQ_ITEMS } from '@/lib/seo';
 
 export default function GeoFaqSection() {
+  const { t } = usePreferences();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-16 border-b border-zinc-200 bg-[#FAFAFA]">
-      <div className="relative max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-14 lg:py-20">
+    <section id="faq" className="scroll-mt-16 border-b border-[var(--line)] bg-[var(--canvas)]">
+      <div className="relative max-w-[1280px] mx-auto border-x border-[var(--line-soft)] px-6 sm:px-10 py-14 lg:py-20">
         {/* Architectural corner crosshairs */}
         <span
           aria-hidden="true"
@@ -28,17 +31,13 @@ export default function GeoFaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left 4 cols: Editorial Heading + AI Crawler Reference */}
           <div className="lg:col-span-4">
-            <p className="text-xs font-mono font-medium text-indigo-600 mb-2">05. Reference &amp; FAQ</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 text-balance">
-              Answers for developers &amp; AI agents
-            </h2>
-            <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
-              Structured technical answers synced with Schema.org JSON-LD and machine-readable documentation so both developers and AI assistants get exact setup commands and benchmarks.
-            </p>
+            <p className="angle-tag text-xs font-mono font-medium text-indigo-600 mb-2">{t('faq.tag')}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)] text-balance">{t('faq.title')}</h2>
+            <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{t('faq.lead')}</p>
 
-            <div className="mt-6 pt-5 border-t border-zinc-200 space-y-2.5 text-xs">
-              <p className="font-medium text-zinc-900">Machine-readable indexes (GEO)</p>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-zinc-600">
+            <div className="mt-6 pt-5 border-t border-[var(--line)] space-y-2.5 text-xs">
+              <p className="font-medium text-[var(--ink)]">Machine-readable indexes (GEO)</p>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[var(--muted)]">
                 <a
                   href="/llms.txt"
                   target="_blank"
@@ -70,11 +69,11 @@ export default function GeoFaqSection() {
           </div>
 
           {/* Right 8 cols: Crisp Swiss Accordion with smooth motion reveal */}
-          <div className="lg:col-span-8 bg-white border border-zinc-200 rounded-lg divide-y divide-zinc-200 overflow-hidden shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
+          <div className="lg:col-span-8 bg-[var(--surface)] border border-[var(--line)] rounded-lg divide-y divide-[var(--line)] overflow-hidden shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
             {GEO_FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.question} className={isOpen ? 'bg-indigo-50/25' : 'bg-white'}>
+                <div key={item.question} className={isOpen ? 'bg-indigo-50/25' : 'bg-[var(--surface)]'}>
                   <h3>
                     <button
                       type="button"
@@ -84,14 +83,14 @@ export default function GeoFaqSection() {
                     >
                       <span
                         className={`text-sm font-semibold leading-snug transition-colors ${
-                          isOpen ? 'text-indigo-950' : 'text-zinc-950'
+                          isOpen ? 'text-indigo-950' : 'text-[var(--ink)]'
                         }`}
                       >
                         {item.question}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-indigo-600' : 'text-zinc-500'
+                          isOpen ? 'rotate-180 text-indigo-600' : 'text-[var(--muted2)]'
                         }`}
                         aria-hidden="true"
                       />
@@ -105,7 +104,7 @@ export default function GeoFaqSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className="px-6 pb-5 pt-0.5 text-sm text-zinc-600 leading-relaxed"
+                        className="px-6 pb-5 pt-0.5 text-sm text-[var(--muted)] leading-relaxed"
                       >
                         {item.answer}
                       </motion.div>

@@ -40,6 +40,14 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
             HTTP Endpoint
           </a>
           <a
+            href="https://www.npmjs.com/package/logos-mcp"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-zinc-950 transition-colors whitespace-nowrap"
+          >
+            npm
+          </a>
+          <a
             href="/api/package"
             download="logos-mcp-1.1.0.tar.gz"
             className="hover:text-zinc-950 transition-colors whitespace-nowrap"

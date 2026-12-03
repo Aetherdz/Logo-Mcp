@@ -91,25 +91,25 @@ const QUICK_COMMANDS: Record<
 > = {
   claude: {
     label: 'Claude Code',
-    command: 'claude mcp add logos-apps -- npx -y logos-apps-mcp',
+    command: 'claude mcp add logos -- npx -y logos-mcp',
     prefix: 'claude mcp add',
-    target: 'logos-apps',
-    args: '-- npx -y logos-apps-mcp',
+    target: 'logos',
+    args: '-- npx -y logos-mcp',
     hint: 'Registers local stdio MCP server with direct workspace SVG writes',
   },
   opencode: {
     label: 'OpenCode',
-    command: 'npx -y logos-apps-mcp --print-config',
+    command: 'npx -y logos-mcp --print-config',
     prefix: 'npx -y',
-    target: 'logos-apps-mcp',
+    target: 'logos-mcp',
     args: '--print-config',
     hint: 'Outputs ready-to-paste opencode.json MCP configuration block',
   },
   npx: {
     label: 'npx CLI',
-    command: 'npx -y logos-apps-mcp',
+    command: 'npx -y logos-mcp',
     prefix: 'npx -y',
-    target: 'logos-apps-mcp',
+    target: 'logos-mcp',
     args: '',
     hint: 'Zero runtime dependencies · 191.6 KB local index · <40ms startup',
   },
@@ -215,7 +215,7 @@ export default function HeroSection({
                 className="text-xs font-medium text-zinc-600 tracking-wide mb-5 flex flex-wrap items-center gap-x-2 gap-y-1"
               >
                 <span className="whitespace-nowrap font-mono font-semibold text-indigo-700">
-                  {projectRepo ?? 'logos-apps-mcp'}
+                  {projectRepo ?? 'logos-mcp'}
                 </span>
                 <span aria-hidden="true" className="text-zinc-300">·</span>
                 <span className="whitespace-nowrap">Model Context Protocol 2025-03-26</span>

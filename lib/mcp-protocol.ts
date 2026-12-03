@@ -11,11 +11,12 @@ import {
   minifySvg,
 } from './svg-optimizer';
 import { fetchVerifiedSvg } from './svg-fetcher';
+import { MCP_PACKAGE_VERSION } from './version';
 
 export const MCP_PROTOCOL_VERSION = '2025-03-26';
 export const MCP_SERVER_INFO = {
-  name: 'logos-apps-mcp',
-  version: '1.0.0',
+  name: 'logos-mcp',
+  version: MCP_PACKAGE_VERSION,
 };
 
 export interface JsonRpcRequest {
@@ -128,7 +129,7 @@ export const MCP_RESOURCES = [
   {
     uri: 'logos://stats',
     name: 'Catalog Statistics',
-    description: 'Exact catalog totals for logos-apps-mcp (15,019 SVG logos).',
+    description: 'Exact catalog totals for logos-mcp (15,019 SVG logos).',
     mimeType: 'application/json',
   },
 ] as const;
@@ -523,10 +524,12 @@ async function executeToolCall(
       .map((v) => v.slug)
       .filter((s) => s !== entry.slug);
 
-    // Fetch SVG for accurate naive benchmark comparison (or svg/component modes)
-    const fetched = await fetchVerifiedSvg(entry.slug);
+    // Only hit upstream when the SVG bytes are actually needed. URL/component
+    // delivery must stay instant and must not fail when GitHub is unreachable.
+    const needsSvg = mode === 'save' || mode === 'svg' || includeMetrics;
+    const fetched = needsSvg ? await fetchVerifiedSvg(entry.slug) : null;
     const rawSvg = fetched?.svg ?? '<svg viewBox="0 0 24 24"></svg>';
-    const opt = minifySvg(rawSvg);
+    const opt = needsSvg ? minifySvg(rawSvg) : null;
 
     if (mode === 'url') {
       const lines = [
@@ -550,13 +553,14 @@ async function executeToolCall(
     }
 
     if (mode === 'save') {
+      const optimized = opt ?? minifySvg(rawSvg);
       const savePath =
         typeof args.savePath === 'string' && args.savePath.trim()
           ? args.savePath.trim()
           : `public/logos/${entry.slug}.svg`;
       // Remote HTTP mode previews the zero-SVG-token disk save without writing on server
       const text = [
-        `saved:${savePath} bytes:${opt.minifiedBytes} (minified -${opt.savedPercent}%)`,
+        `saved:${savePath} bytes:${optimized.minifiedBytes} (minified -${optimized.savedPercent}%)`,
         `import:<img src="/${savePath.replace(/^public\//, '')}" alt="${entry.slug}" />`,
         `note:Local stdio npx server writes directly to workspace; raw SVG never enters LLM context.`,
       ].join('\n');
@@ -589,9 +593,10 @@ async function executeToolCall(
     }
 
     // mode === 'svg' (minified + maxBytes guard)
-    if (opt.minifiedBytes > maxBytes) {
+    const optimized = opt ?? minifySvg(rawSvg);
+    if (optimized.minifiedBytes > maxBytes) {
       const text = [
-        `guard:${entry.slug}.svg is ${opt.minifiedBytes}B (exceeds maxBytes=${maxBytes}).`,
+        `guard:${entry.slug}.svg is ${optimized.minifiedBytes}B (exceeds maxBytes=${maxBytes}).`,
         `cdn:${entry.cdnUrl}`,
         `tip:Use mode="url" or mode="save" (or raise maxBytes) to protect context window.`,
       ].join('\n');
@@ -608,11 +613,11 @@ async function executeToolCall(
       };
     }
 
-    const text = `<!-- ${entry.slug}.svg ${opt.minifiedBytes}B (-${opt.savedPercent}%) -->\n${opt.minified}`;
+    const text = `<!-- ${entry.slug}.svg ${optimized.minifiedBytes}B (-${optimized.savedPercent}%) -->\n${optimized.minified}`;
     const metrics = buildTokenMetrics(
       text,
       rawSvg,
-      `SVG minifier stripped metadata & whitespace (-${opt.savedPercent}% bytes)`
+      `SVG minifier stripped metadata & whitespace (-% bytes)`
     );
     return {
       jsonrpc: '2.0',

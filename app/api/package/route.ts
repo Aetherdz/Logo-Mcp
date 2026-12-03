@@ -2,11 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { buildTarGz, type TarFileEntry } from '@/lib/tarball';
+import { MCP_PACKAGE_VERSION } from '@/lib/version';
 
 const PACKAGE_FILES: Array<{ rel: string; mode: number }> = [
   { rel: 'package.json', mode: 0o644 },
   { rel: 'README.md', mode: 0o644 },
-  { rel: 'bin/logos-apps-mcp.mjs', mode: 0o755 },
+  { rel: 'LICENSE', mode: 0o644 },
+  { rel: 'bin/logos-mcp.mjs', mode: 0o755 },
   { rel: 'src/engine.mjs', mode: 0o644 },
   { rel: 'data/catalog.json', mode: 0o644 },
 ];
@@ -34,8 +36,8 @@ export async function GET(req: NextRequest) {
       })
     );
     return NextResponse.json({
-      name: 'logos-apps-mcp',
-      version: '1.0.0',
+      name: 'logos-mcp',
+      version: MCP_PACKAGE_VERSION,
       files,
     });
   }
@@ -48,21 +50,25 @@ export async function GET(req: NextRequest) {
     }
     const content = await fs.readFile(abs);
     entries.push({
-      name: `logos-apps-mcp/${file.rel}`,
+      // npm pack convention: a single top-level "package/" directory.
+      name: `package/${file.rel}`,
       content,
       mode: file.mode,
     });
   }
 
   const gz = buildTarGz(entries);
+  const filename = `logos-mcp-${MCP_PACKAGE_VERSION}.tar.gz`;
 
   return new NextResponse(new Uint8Array(gz), {
     status: 200,
     headers: {
       'Content-Type': 'application/gzip',
-      'Content-Disposition': 'attachment; filename="logos-apps-mcp-1.0.0.tar.gz"',
+      'Content-Disposition': `attachment; filename="${filename}"`,
       'Content-Length': String(gz.length),
       'Cache-Control': 'public, max-age=3600',
+      'X-Package-Name': 'logos-mcp',
+      'X-Package-Version': MCP_PACKAGE_VERSION,
     },
   });
 }

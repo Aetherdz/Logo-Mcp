@@ -1,18 +1,34 @@
 {
-  "name": "logos-apps-mcp",
-  "version": "1.0.0",
-  "description": "Token-optimized MCP server for 15,019 clean SVG logos. Built for Claude Code, OpenCode, and AI coding agents.",
+  "name": "logos-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for 15,019 SVG brand logos. Token-optimized search, CDN delivery, and direct SVG file saves for Claude Code, OpenCode, Cursor, and AI coding agents. Zero runtime dependencies.",
   "license": "MIT",
+  "author": "Aetherdz (https://github.com/Aetherdz)",
+  "homepage": "https://mcp-logo.vercel.app",
+  "bugs": {
+    "url": "https://github.com/Aetherdz/Logo-Mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aetherdz/Logo-Mcp.git",
+    "directory": "mcp-server"
+  },
   "type": "module",
   "main": "./src/engine.mjs",
+  "exports": {
+    ".": "./src/engine.mjs",
+    "./package.json": "./package.json"
+  },
   "bin": {
-    "logos-apps-mcp": "./bin/logos-apps-mcp.mjs"
+    "logos-mcp": "./bin/logos-mcp.mjs",
+    "logos-apps-mcp": "./bin/logos-mcp.mjs"
   },
   "files": [
     "bin/",
     "src/",
     "data/catalog.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18.0.0"
@@ -20,21 +36,25 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "logos-apps",
-    "svg",
+    "mcp-server",
     "logos",
+    "svg",
+    "brand-logos",
+    "icons",
     "claude-code",
     "opencode",
+    "cursor",
     "ai-agents",
-    "token-optimized"
+    "token-optimized",
+    "design-assets"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Aetherdz/Logo-Mcp.git"
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
-    "start": "node ./bin/logos-apps-mcp.mjs",
-    "start:http": "node ./bin/logos-apps-mcp.mjs --http 3333",
-    "test": "node --test ./test/stdio.test.mjs"
+    "start": "node ./bin/logos-mcp.mjs",
+    "start:http": "node ./bin/logos-mcp.mjs --http 3333",
+    "test": "node --test ./test/*.test.mjs",
+    "prepublishOnly": "npm test"
   }
 }

@@ -4,24 +4,25 @@
 
 ## Key Facts
 
-- Package: `logos-apps-mcp` (MIT License)
+- Package: `logos-mcp` (MIT License)
 - Total SVG logos: 15,019 (13,073 icons, 1,946 wordmarks)
 - Categories: 20 verified categories in a 191.6 KB local index
-- Runtime dependencies (`logos-apps-mcp`): 0 (Pure Node.js >= 18 ESM, <40ms startup)
+- Runtime dependencies (`logos-mcp`): 0 (Pure Node.js >= 18 ESM, <40ms startup)
 - Protocol: Model Context Protocol (MCP) 2025-03-26 (stdio + Streamable HTTP)
 - Measured token savings: up to 94% average reduction vs naive SVG MCP servers (~330 schema tokens, ~58 tokens per 10-logo TSV search, ~38 tokens URL-first, ~18 tokens direct workspace save with 0 SVG XML in context)
 
 ## Quick Install
 
-- Claude Code (local stdio): `claude mcp add logos-apps -- npx -y logos-apps-mcp`
-- Claude Code (global): `claude mcp add --scope user logos-apps -- npx -y logos-apps-mcp`
-- Claude Code (remote HTTP): `claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp`
-- OpenCode (`opencode.json`): `{ "mcp": { "logos-apps": { "type": "local", "command": ["npx", "-y", "logos-apps-mcp"], "enabled": true } } }`
-- Direct npx CLI: `npx -y logos-apps-mcp` (or `--http 3333`, `--print-config`)
+- Claude Code (local stdio): `claude mcp add logos -- npx -y logos-mcp`
+- Claude Code (global): `claude mcp add --scope user logos -- npx -y logos-mcp`
+- Claude Code (remote HTTP): `claude mcp add --transport http logos https://YOUR-HOST/api/mcp`
+- OpenCode (`opencode.json`): `{ "mcp": { "logos": { "type": "local", "command": ["npx", "-y", "logos-mcp"], "enabled": true } } }`
+- Direct npx CLI: `npx -y logos-mcp` (or `--http 3333`, `--print-config`)
 
 ## Endpoints & Resources
 
 - [Full Technical Reference](/llms-full.txt): Complete tool schemas, parameter specs, output formats, token benchmarks, and HTTP API guide
 - [Live Streamable HTTP MCP Endpoint](/api/mcp): JSON-RPC 2.0 MCP server metadata and tool execution
-- [Standalone npx Package Download](/api/package): Downloadable `logos-apps-mcp-1.0.0.tar.gz` archive
+- [npm Package](https://www.npmjs.com/package/logos-mcp): `npm i -g logos-mcp` or `npx -y logos-mcp`
+- [Standalone npx Package Download](/api/package): Downloadable `logos-mcp-1.1.0.tar.gz` archive
 - [Catalog Search API](/api/logos): JSON search, category filter, and pagination across all 15,019 logos

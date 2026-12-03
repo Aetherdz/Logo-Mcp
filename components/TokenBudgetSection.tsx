@@ -88,7 +88,7 @@ export default function TokenBudgetSection() {
           <p className="mt-2 text-sm text-zinc-600 max-w-2xl">
             Every design choice in{' '}
             <code className="font-mono text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-200/70 px-1.5 py-0.5 rounded">
-              logos-apps-mcp
+              logos-mcp
             </code>{' '}
             targets the four largest sources of MCP context bloat: static tool schemas, pretty-printed JSON lists, inline XML dumps, and serial N-call loops.
           </p>
@@ -100,7 +100,7 @@ export default function TokenBudgetSection() {
           <div className="lg:col-span-7 border border-zinc-200 rounded-lg overflow-hidden bg-[#FAFAFA] shadow-[0_2px_8px_rgba(9,9,11,0.03)]">
             <div className="px-5 py-3.5 border-b border-zinc-200 bg-white flex items-center justify-between text-xs">
               <span className="font-semibold text-zinc-950">Measured Token Footprint per Operation</span>
-              <span className="font-mono text-zinc-500">Naive MCP vs logos-apps MCP</span>
+              <span className="font-mono text-zinc-500">Naive MCP vs logos MCP</span>
             </div>
 
             <div className="divide-y divide-zinc-200">
@@ -230,7 +230,7 @@ export default function TokenBudgetSection() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-zinc-500">logos-apps MCP ({simMode})</span>
+                  <span className="text-zinc-500">logos MCP ({simMode})</span>
                   <span className="text-emerald-700 font-semibold">
                     {optimizedTotal.toLocaleString()} tokens
                   </span>

@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'standalone',
+  // /api/package reads the real MCP package from mcp-server/ with fs.
+  // Serverless file tracing does not follow those fs calls automatically, which
+  // made the download endpoint return 500 in production. Include them explicitly.
+  outputFileTracingIncludes: {
+    '/api/package': ['./mcp-server/**/*'],
+  },
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

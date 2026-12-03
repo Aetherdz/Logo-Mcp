@@ -73,7 +73,7 @@ async function fetchInitialGithubStars(projectRepo: string | null): Promise<numb
       signal: controller.signal,
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'logos-apps-mcp-ssr/1.0',
+        'User-Agent': 'logos-mcp-ssr/1.0',
       },
       next: { revalidate: 120 },
     });

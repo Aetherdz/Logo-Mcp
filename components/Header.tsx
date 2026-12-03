@@ -64,7 +64,7 @@ export default function Header({ stars, projectRepo, projectRepoUrl }: HeaderPro
           href="#top"
           className="font-display text-[15px] sm:text-lg font-semibold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 rounded-xs"
         >
-          logos-apps <span className="text-indigo-600">MCP</span>
+          logos <span className="text-indigo-600">MCP</span>
         </a>
 
         {/* Zone 2: 5 concise single-line text links with active-section scroll indicator */}
@@ -142,7 +142,7 @@ export default function Header({ stars, projectRepo, projectRepoUrl }: HeaderPro
 
           <a
             href="/api/package"
-            download="logos-apps-mcp-1.0.0.tar.gz"
+            download="logos-mcp-1.1.0.tar.gz"
             aria-label="Download npx package"
             className="group inline-flex items-center gap-1.5 sm:gap-2 h-9 px-2.5 sm:px-4 text-xs sm:text-sm font-medium text-white bg-zinc-950 hover:bg-indigo-600 rounded-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_1px_2px_0_rgba(9,9,11,0.22)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >

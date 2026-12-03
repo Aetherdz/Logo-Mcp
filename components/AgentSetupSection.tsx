@@ -168,33 +168,33 @@ export default function AgentSetupSection({
     }
   };
 
-  const claudeLocalCmd = 'claude mcp add logos-apps -- npx -y logos-apps-mcp';
-  const claudeGlobalCmd = 'claude mcp add --scope user logos-apps -- npx -y logos-apps-mcp';
-  const claudeHttpCmd = `claude mcp add --transport http logos-apps ${mcpEndpoint}`;
+  const claudeLocalCmd = 'claude mcp add logos -- npx -y logos-mcp';
+  const claudeGlobalCmd = 'claude mcp add --scope user logos -- npx -y logos-mcp';
+  const claudeHttpCmd = `claude mcp add --transport http logos ${mcpEndpoint}`;
 
   const repoInstallBlock = `# Download and install the standalone zero-dependency MCP tarball
-curl -fSL ${packageEndpoint} -o logos-apps-mcp-1.0.0.tar.gz
-npm install -g ./logos-apps-mcp-1.0.0.tar.gz
-claude mcp add logos-apps -- logos-apps-mcp`;
+curl -fSL ${packageEndpoint} -o logos-mcp-1.1.0.tar.gz
+npm install -g ./logos-mcp-1.1.0.tar.gz
+claude mcp add logos -- logos-mcp`;
 
   const cloneUrl = projectRepoUrl
     ? `${projectRepoUrl}.git`
-    : 'https://github.com/<your-username>/logos-apps-mcp.git';
+    : 'https://github.com/<your-username>/logos-mcp.git';
 
   const repoCloneCmd = `git clone ${cloneUrl}
 # Or run the local MCP binary directly after cloning this repository:
-claude mcp add logos-apps -- node ./mcp-server/bin/logos-apps-mcp.mjs`;
+claude mcp add logos -- node ./mcp-server/bin/logos-mcp.mjs`;
 
   const repoHttpCmd = `# Start the standalone Streamable HTTP MCP server locally on port 3333
-npx -y logos-apps-mcp --http 3333`;
+npx -y logos-mcp --http 3333`;
 
   const opencodeLocalConfig = JSON.stringify(
     {
       $schema: 'https://opencode.ai/config.json',
       mcp: {
-        'logos-apps': {
+        'logos': {
           type: 'local',
-          command: ['npx', '-y', 'logos-apps-mcp'],
+          command: ['npx', '-y', 'logos-mcp'],
           enabled: true,
         },
       },
@@ -207,7 +207,7 @@ npx -y logos-apps-mcp --http 3333`;
     {
       $schema: 'https://opencode.ai/config.json',
       mcp: {
-        'logos-apps': {
+        'logos': {
           type: 'remote',
           url: mcpEndpoint,
           enabled: true,
@@ -221,9 +221,9 @@ npx -y logos-apps-mcp --http 3333`;
   const cursorLocalConfig = JSON.stringify(
     {
       mcpServers: {
-        'logos-apps': {
+        'logos': {
           command: 'npx',
-          args: ['-y', 'logos-apps-mcp'],
+          args: ['-y', 'logos-mcp'],
         },
       },
     },
@@ -234,7 +234,7 @@ npx -y logos-apps-mcp --http 3333`;
   const cursorHttpConfig = JSON.stringify(
     {
       mcpServers: {
-        'logos-apps': {
+        'logos': {
           url: mcpEndpoint,
         },
       },
@@ -286,7 +286,7 @@ npx -y logos-apps-mcp --http 3333`;
 
           <a
             href="/api/package"
-            download="logos-apps-mcp-1.0.0.tar.gz"
+            download="logos-mcp-1.1.0.tar.gz"
             className="group inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 rounded-md shadow-[0_1px_2px_rgba(9,9,11,0.04),inset_0_-1px_0_rgba(9,9,11,0.04)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <Download
@@ -509,7 +509,7 @@ npx -y logos-apps-mcp --http 3333`;
                     Install from standalone .tar.gz archive (self-hosted or offline)
                   </h3>
                   <p className="text-xs text-zinc-500 mt-0.5">
-                    Downloads the zero-dependency <code className="font-mono">logos-apps-mcp</code> package directly from this host and installs the global CLI binary.
+                    Downloads the zero-dependency <code className="font-mono">logos-mcp</code> package directly from this host and installs the global CLI binary.
                   </p>
                 </div>
                 <CodeBlock
@@ -566,7 +566,7 @@ npx -y logos-apps-mcp --http 3333`;
             <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[340px]">
               <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-zinc-50/60 p-4">
                 <p className="text-xs font-medium text-zinc-500 mb-3">
-                  Bundled npx Package Files (logos-apps-mcp)
+                  Bundled npx Package Files (logos-mcp)
                 </p>
                 {loadingPkg ? (
                   <div className="space-y-2 py-2" role="status" aria-live="polite">
@@ -636,7 +636,7 @@ npx -y logos-apps-mcp --http 3333`;
                     Repository &amp; Standalone Tarball Installation
                   </h3>
                   <p className="text-xs text-zinc-500 mt-0.5">
-                    Download the self-contained <code className="font-mono">.tar.gz</code> package directly from this server and register <code className="font-mono">logos-apps-mcp</code> locally.
+                    Download the self-contained <code className="font-mono">.tar.gz</code> package directly from this server and register <code className="font-mono">logos-mcp</code> locally.
                   </p>
                 </div>
               </div>

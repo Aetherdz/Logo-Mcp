@@ -6,7 +6,7 @@ export const size = {
 };
 
 export const contentType = 'image/png';
-export const alt = 'Logos Apps MCP — 15,019 SVG logos for AI agents, without burning your context.';
+export const alt = 'Logos MCP — 15,019 SVG logos for AI agents, without burning your context.';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -36,8 +36,8 @@ export default function OpenGraphImage() {
             paddingBottom: 24,
           }}
         >
-          <span style={{ fontWeight: 700, color: '#09090B' }}>logos-apps MCP</span>
-          <span>logos-apps-mcp · Model Context Protocol 2025-03-26 · MIT</span>
+          <span style={{ fontWeight: 700, color: '#09090B' }}>logos MCP</span>
+          <span>logos-mcp · Model Context Protocol 2025-03-26 · MIT</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -98,7 +98,7 @@ export default function OpenGraphImage() {
               fontFamily: 'monospace',
             }}
           >
-            npx -y logos-apps-mcp
+            npx -y logos-mcp
           </div>
         </div>
       </div>

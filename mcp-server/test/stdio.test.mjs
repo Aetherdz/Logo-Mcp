@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BIN_PATH = path.resolve(__dirname, '../bin/logos-apps-mcp.mjs');
+const BIN_PATH = path.resolve(__dirname, '../bin/logos-mcp.mjs');
 
 function runStdioSession(messages) {
   return new Promise((resolve, reject) => {
@@ -68,9 +68,10 @@ test('npx CLI binary handles initialize, tools/list, search_logos, get_logo, and
   ]);
 
   assert.equal(responses.length, 5);
-  assert.equal(responses[0].result.serverInfo.name, 'logos-apps-mcp');
-  assert.equal(responses[1].result.tools.length, 5);
-  assert.ok(responses[2].result.content[0].text.includes('openai|ai|ic'));
-  assert.ok(responses[3].result.content[0].text.includes('cdn:https://cdn.jsdelivr.net/gh/ln-dev7/logos-apps@master/logos/github.svg'));
-  assert.ok(responses[4].result.content[0].text.includes('resolved:3/3'));
+  const byId = new Map(responses.map((r) => [r.id, r]));
+  assert.equal(byId.get(1).result.serverInfo.name, 'logos-mcp');
+  assert.equal(byId.get(2).result.tools.length, 5);
+  assert.ok(byId.get(3).result.content[0].text.includes('openai|ai|ic'));
+  assert.ok(byId.get(4).result.content[0].text.includes('cdn:https://cdn.jsdelivr.net/gh/ln-dev7/logos-apps@master/logos/github.svg'));
+  assert.ok(byId.get(5).result.content[0].text.includes('resolved:3/3'));
 });

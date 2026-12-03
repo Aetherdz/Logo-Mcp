@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   keywords: [
     'Model Context Protocol',
     'MCP server',
-    'logos-apps-mcp',
+    'logos-mcp',
     'SVG logos MCP',
     'Claude Code MCP',
     'OpenCode MCP',

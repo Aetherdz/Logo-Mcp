@@ -3,8 +3,8 @@ export interface FaqItem {
   answer: string;
 }
 
-export const SITE_NAME = 'Logos Apps MCP';
-export const SITE_TITLE = 'Logos Apps MCP — Token-Optimized MCP Server for 15,019 SVG Logos';
+export const SITE_NAME = 'Logos MCP';
+export const SITE_TITLE = 'Logos MCP — Token-Optimized MCP Server for 15,019 SVG Logos';
 export const SITE_DESCRIPTION =
   'Connect 15,019 clean SVG logos to Claude Code, OpenCode, and Cursor via a zero-dependency npx MCP server with up to 94% lower token usage.';
 
@@ -32,14 +32,14 @@ export function resolveProjectRepoUrl(raw?: string | null): string | null {
 
 export const GEO_FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'How does logos-apps-mcp reduce MCP token usage by up to 94%?',
+    question: 'How does logos-mcp reduce MCP token usage by up to 94%?',
     answer:
       'It eliminates all four sources of MCP context bloat: 5 terse tool schemas (~330 tokens total instead of ~2,380), pipe-delimited TSV search rows instead of pretty-printed JSON, URL-first delivery by default (~38 tokens), zero-context workspace disk writes via mode="save" (~18 tokens with 0 SVG XML in prompt), and 25-logo batch resolution in a single tool call.',
   },
   {
-    question: 'How do I install logos-apps-mcp in Claude Code and OpenCode?',
+    question: 'How do I install logos-mcp in Claude Code and OpenCode?',
     answer:
-      'For Claude Code, run `claude mcp add logos-apps -- npx -y logos-apps-mcp` (or add `--scope user` globally). For OpenCode, add a local MCP entry to `opencode.json` with `command: ["npx", "-y", "logos-apps-mcp"]`, or point either client directly to the hosted Streamable HTTP endpoint at `/api/mcp`.',
+      'For Claude Code, run `claude mcp add logos -- npx -y logos-mcp` (or add `--scope user` globally). For OpenCode, add a local MCP entry to `opencode.json` with `command: ["npx", "-y", "logos-mcp"]`, or point either client directly to the hosted Streamable HTTP endpoint at `/api/mcp`.',
   },
   {
     question: 'What is the difference between mode="url", mode="save", mode="component", and mode="svg"?',
@@ -49,10 +49,10 @@ export const GEO_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Does the npx MCP server require API keys or external npm dependencies?',
     answer:
-      'No. The standalone `logos-apps-mcp` package has 0 runtime dependencies, requires only Node.js >= 18, starts in under 40ms, and bundles a 191.6 KB local index of all 15,019 SVG logos for sub-2ms offline search.',
+      'No. The standalone `logos-mcp` package has 0 runtime dependencies, requires only Node.js >= 18, starts in under 40ms, and bundles a 191.6 KB local index of all 15,019 SVG logos for sub-2ms offline search.',
   },
   {
-    question: 'How many SVG logos and categories are indexed in logos-apps-mcp?',
+    question: 'How many SVG logos and categories are indexed in logos-mcp?',
     answer:
       'Every logo in the bundled index is searchable locally: 15,019 SVG logos in total — 13,073 icon marks and 1,946 wordmarks — organized across 20 verified categories including AI & Machine Learning, Dev Tools, Cloud, Frameworks, Databases, Payments, Design, and Languages.',
   },
@@ -107,12 +107,12 @@ export function buildStructuredDataGraph(stats: {
       {
         '@type': 'SoftwareApplication',
         '@id': `${siteUrl}/#software`,
-        name: 'logos-apps-mcp',
-        alternateName: 'Logos Apps MCP Server',
+        name: 'logos-mcp',
+        alternateName: 'Logos MCP Server',
         applicationCategory: 'DeveloperApplication',
         applicationSubCategory: 'Model Context Protocol Server',
         operatingSystem: 'macOS, Linux, Windows (Node.js >= 18)',
-        softwareVersion: '1.0.0',
+        softwareVersion: '1.1.0',
         url: siteUrl,
         downloadUrl: `${siteUrl}/api/package`,
         ...(projectRepoUrl ? { codeRepository: projectRepoUrl } : {}),
@@ -134,7 +134,7 @@ export function buildStructuredDataGraph(stats: {
       {
         '@type': 'Dataset',
         '@id': `${siteUrl}/#dataset`,
-        name: 'Logos Apps MCP Pre-Indexed SVG Catalog',
+        name: 'Logos MCP Pre-Indexed SVG Catalog',
         description: `Compact 191.6 KB searchable index of ${stats.total.toLocaleString('en-US')} brand and application SVG logos across ${stats.categoryCount} categories.`,
         url: `${siteUrl}/api/logos`,
         license: 'https://opensource.org/licenses/MIT',
@@ -144,21 +144,21 @@ export function buildStructuredDataGraph(stats: {
       {
         '@type': 'HowTo',
         '@id': `${siteUrl}/#howto-install`,
-        name: 'How to install Logos Apps MCP in Claude Code or OpenCode',
+        name: 'How to install Logos MCP in Claude Code or OpenCode',
         description:
-          'Install the zero-dependency logos-apps-mcp server in one command to give your AI coding agent access to 15,019 SVG logos without bloating context tokens.',
+          'Install the zero-dependency logos-mcp server in one command to give your AI coding agent access to 15,019 SVG logos without bloating context tokens.',
         step: [
           {
             '@type': 'HowToStep',
             position: 1,
             name: 'Register with Claude Code CLI',
-            text: 'Run `claude mcp add logos-apps -- npx -y logos-apps-mcp` inside your project or with `--scope user` globally.',
+            text: 'Run `claude mcp add logos -- npx -y logos-mcp` inside your project or with `--scope user` globally.',
           },
           {
             '@type': 'HowToStep',
             position: 2,
             name: 'Or configure OpenCode',
-            text: 'Add a local MCP entry in `opencode.json` with `command: ["npx", "-y", "logos-apps-mcp"]` and `enabled: true`.',
+            text: 'Add a local MCP entry in `opencode.json` with `command: ["npx", "-y", "logos-mcp"]` and `enabled: true`.',
           },
           {
             '@type': 'HowToStep',

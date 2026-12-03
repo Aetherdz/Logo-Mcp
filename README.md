@@ -15,7 +15,7 @@
   <img src="public/sample-logos/figma.svg" alt="Figma" width="28" height="28" />
 </p>
 
-<h1>Logos Apps MCP</h1>
+<h1>Logos MCP</h1>
 
 <p>
   <strong>15,019 clean SVG logos for AI agents — without burning your context window.</strong><br />
@@ -30,6 +30,7 @@
   <img src="https://img.shields.io/badge/Runtime_Deps-0-0F172A?style=flat-square" alt="Zero Runtime Dependencies" />
   <img src="https://img.shields.io/badge/Node-%3E%3D18.0.0-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 18" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
+  <a href="https://www.npmjs.com/package/logos-mcp"><img src="https://img.shields.io/npm/v/logos-mcp?style=flat-square&color=CB3837" alt="npm version" /></a>
 </p>
 
 <p>
@@ -43,7 +44,7 @@
 
 <br />
 
-<img src="docs/images/hero-overview.png" alt="Logos Apps MCP Hero & Live Specimen Matrix" width="100%" />
+<img src="docs/images/hero-overview.png" alt="Logos MCP Hero & Live Specimen Matrix" width="100%" />
 
 </div>
 
@@ -51,13 +52,13 @@
 
 ## Overview
 
-**Logos Apps MCP** packages **15,019** real SVG brand and app logos across **20** categories (**13,073** icons and **1,946** wordmarks) into a production-ready, token-optimized MCP ecosystem for **Claude Code**, **OpenCode**, **Cursor**, **Windsurf**, and autonomous coding agents.
+**Logos MCP** packages **15,019** real SVG brand and app logos across **20** categories (**13,073** icons and **1,946** wordmarks) into a production-ready, token-optimized MCP ecosystem for **Claude Code**, **OpenCode**, **Cursor**, **Windsurf**, and autonomous coding agents.
 
 Everything ships in three cleanly separated parts inside this repository:
 
 | Component | Path | Highlights |
 | :--- | :--- | :--- |
-| **Standalone `npx` MCP Server** | [`mcp-server/`](mcp-server/) | Zero external dependencies (`Node >= 18` ESM), `<40ms` cold start, bundled `191.6 KB` local catalog, `<2ms` offline search, local stdio + `--http` Streamable HTTP transport, direct workspace `.svg` writes (`mode="save"`), and `~/.cache/logos-apps-mcp` caching. |
+| **Standalone `npx` MCP Server** | [`mcp-server/`](mcp-server/) | Zero external dependencies (`Node >= 18` ESM), `<40ms` cold start, bundled `191.6 KB` local catalog, `<2ms` offline search, local stdio + `--http` Streamable HTTP transport, direct workspace `.svg` writes (`mode="save"`), and `~/.cache/logos-mcp` caching. |
 | **Hosted Streamable HTTP MCP Endpoint** | [`app/api/mcp/route.ts`](app/api/mcp/route.ts) | Live JSON-RPC 2.0 MCP `2025-03-26` server running directly in Next.js so remote agents can connect over HTTP without installing anything locally. |
 | **Interactive MCP Hub & 15,019-Logo Explorer** | [`app/`](app/) & [`components/`](components/) | One-click config generator, interactive token-savings estimator, live JSON-RPC 2.0 MCP playground with real token telemetry, full 15,019-logo search/inspector, and instant `.tar.gz` package downloads. |
 
@@ -75,17 +76,17 @@ Register locally via `npx` (**recommended** — unlocks zero-context workspace f
 
 ```bash
 # Project-scoped installation (current repository)
-claude mcp add logos-apps -- npx -y logos-apps-mcp
+claude mcp add logos -- npx -y logos-mcp
 
 # Global user-scoped installation (available across all projects)
-claude mcp add --scope user logos-apps -- npx -y logos-apps-mcp
+claude mcp add --scope user logos -- npx -y logos-mcp
 ```
 
 Or connect directly to a hosted Streamable HTTP deployment with zero local install:
 
 ```bash
 # Remote Streamable HTTP transport
-claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
+claude mcp add --transport http logos https://YOUR-HOST/api/mcp
 ```
 
 Verify or remove the registration anytime:
@@ -95,7 +96,7 @@ Verify or remove the registration anytime:
 claude mcp list
 
 # Remove server
-claude mcp remove logos-apps
+claude mcp remove logos
 ```
 
 ### 2. OpenCode (`opencode.json`)
@@ -106,9 +107,9 @@ Add to your project or global `opencode.json` for local `npx` stdio execution:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "logos-apps": {
+    "logos": {
       "type": "local",
-      "command": ["npx", "-y", "logos-apps-mcp"],
+      "command": ["npx", "-y", "logos-mcp"],
       "enabled": true
     }
   }
@@ -121,7 +122,7 @@ Or connect OpenCode over remote Streamable HTTP:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "logos-apps": {
+    "logos": {
       "type": "remote",
       "url": "https://YOUR-HOST/api/mcp",
       "enabled": true
@@ -137,9 +138,9 @@ Add to `.cursor/mcp.json`, Windsurf MCP settings, or `claude_desktop_config.json
 ```json
 {
   "mcpServers": {
-    "logos-apps": {
+    "logos": {
       "command": "npx",
-      "args": ["-y", "logos-apps-mcp"]
+      "args": ["-y", "logos-mcp"]
     }
   }
 }
@@ -149,21 +150,21 @@ Add to `.cursor/mcp.json`, Windsurf MCP settings, or `claude_desktop_config.json
 
 ```bash
 # Run stdio MCP server directly (default transport)
-npx -y logos-apps-mcp
+npx -y logos-mcp
 
 # Start a local Streamable HTTP MCP server on port 3333
-npx -y logos-apps-mcp --http 3333
+npx -y logos-mcp --http 3333
 
 # Print ready-to-paste Claude Code, OpenCode, and Cursor configs
-npx -y logos-apps-mcp --print-config
+npx -y logos-mcp --print-config
 
 # CLI help and version
-npx -y logos-apps-mcp --help
-npx -y logos-apps-mcp --version
+npx -y logos-mcp --help
+npx -y logos-mcp --version
 
 # Optional: install globally once for offline-first execution
-npm install -g logos-apps-mcp
-logos-apps-mcp --version
+npm install -g logos-mcp
+logos-mcp --version
 ```
 
 ### 5. Download & Install the Standalone `.tar.gz` Package (Self-Hosted / Offline)
@@ -172,13 +173,13 @@ The web application dynamically packages the entire zero-dependency `mcp-server/
 
 ```bash
 # Download the standalone npx tarball directly from your hosted instance
-curl -fSL https://YOUR-HOST/api/package -o logos-apps-mcp-1.0.0.tar.gz
+curl -fSL https://YOUR-HOST/api/package -o logos-mcp-1.1.0.tar.gz
 
 # Install globally straight from the downloaded tarball
-npm install -g ./logos-apps-mcp-1.0.0.tar.gz
+npm install -g ./logos-mcp-1.1.0.tar.gz
 
 # Or register the locally installed binary in Claude Code
-claude mcp add logos-apps -- logos-apps-mcp
+claude mcp add logos -- logos-mcp
 
 # Inspect archive file list & byte sizes before downloading
 curl -s https://YOUR-HOST/api/package?manifest=1
@@ -188,7 +189,7 @@ Or run straight from a local clone of this repository without publishing to npm 
 
 ```bash
 # Run directly from the cloned repo in Claude Code
-claude mcp add logos-apps -- node /absolute/path/to/repo/mcp-server/bin/logos-apps-mcp.mjs
+claude mcp add logos -- node /absolute/path/to/repo/mcp-server/bin/logos-mcp.mjs
 ```
 
 ---
@@ -201,7 +202,7 @@ claude mcp add logos-apps -- node /absolute/path/to/repo/mcp-server/bin/logos-ap
 
 Naive SVG MCP servers rapidly exhaust coding-agent context windows by registering 15+ verbose tool schemas, returning indented JSON lists with repeated URLs, dumping raw multi-kilobyte `<svg>` XML into tool responses, and forcing N sequential tool round-trips for multi-brand UIs.
 
-`logos-apps-mcp` eliminates all four sources of token waste:
+`logos-mcp` eliminates all four sources of token waste:
 
 ```text
 Agent Query ("claude", "stripe", "github")
@@ -218,7 +219,7 @@ Agent Query ("claude", "stripe", "github")
 
 ### Measured Token Footprint Comparison
 
-| Operation | Naive SVG MCP Server | `logos-apps-mcp` | Token Reduction |
+| Operation | Naive SVG MCP Server | `logos-mcp` | Token Reduction |
 | :--- | ---: | ---: | ---: |
 | Tool schema registration (`tools/list`) | ~2,380 tokens | **~330 tokens** | **-86%** |
 | Search 10 matching logos (`search_logos`) | ~520 tokens | **~58 tokens** | **-89%** |
@@ -371,7 +372,7 @@ All **15,019** SVG logos are pre-indexed in `data/catalog.json` (**191.6 KB** un
 | `/api/mcp` | `POST` | Live Streamable HTTP JSON-RPC 2.0 MCP endpoint. Pass `?metrics=1` to include token-savings telemetry. |
 | `/api/logos` | `GET` | Search, filter, and paginate all 15,019 logos (`?q=`, `&category=`, `&variant=`, `&page=`, `&limit=`). |
 | `/api/logo/[slug]` | `GET` | Allowlisted SVG proxy with CSP sandbox headers. Supports `?minify=1` and `?format=json` (byte + token stats). |
-| `/api/package` | `GET` | Streams `logos-apps-mcp-1.0.0.tar.gz`. Pass `?manifest=1` to inspect archived files and sizes. |
+| `/api/package` | `GET` | Streams `logos-mcp-1.1.0.tar.gz`. Pass `?manifest=1` to inspect archived files and sizes. |
 
 ### Test `/api/mcp` with `curl`
 
@@ -406,7 +407,7 @@ curl -s "http://localhost:3000/api/logo/github?format=json"
 │   │   ├── mcp/route.ts           # Live Streamable HTTP JSON-RPC 2.0 MCP server
 │   │   ├── logos/route.ts         # Search, filter & paginate all 15,019 logos
 │   │   ├── logo/[slug]/route.ts   # Allowlisted SVG proxy, minifier & byte/token stats
-│   │   └── package/route.ts       # Streams downloadable logos-apps-mcp-1.0.0.tar.gz
+│   │   └── package/route.ts       # Streams downloadable logos-mcp-1.1.0.tar.gz
 │   ├── globals.css                # Tailwind CSS v4 entry styles
 │   ├── layout.tsx                 # Fonts (Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono) & SEO
 │   └── page.tsx                   # Server-rendered entry assembling the interactive hub
@@ -431,8 +432,8 @@ curl -s "http://localhost:3000/api/logo/github?format=json"
 │   ├── tarball.ts                 # Zero-dependency POSIX .tar.gz archive generator
 │   └── mcp-core.test.ts           # Core unit tests (node:test)
 ├── mcp-server/                    # Standalone, publishable zero-dependency npx package
-│   ├── package.json               # bin: logos-apps-mcp (0 runtime dependencies)
-│   ├── bin/logos-apps-mcp.mjs     # CLI entrypoint (stdio + --http + --print-config)
+│   ├── package.json               # bin: logos-mcp (0 runtime dependencies)
+│   ├── bin/logos-mcp.mjs     # CLI entrypoint (stdio + --http + --print-config)
 │   ├── src/engine.mjs             # Standalone MCP engine + ~/.cache + safe workspace writer
 │   ├── data/catalog.json          # Bundled 15,019-logo catalog index
 │   ├── test/stdio.test.mjs        # End-to-end stdio JSON-RPC integration test
@@ -448,14 +449,14 @@ curl -s "http://localhost:3000/api/logo/github?format=json"
 
 ```bash
 # 1. Clone your repository
-git clone https://github.com/<your-username>/logos-apps-mcp.git
-cd logos-apps-mcp
+git clone https://github.com/<your-username>/logos-mcp.git
+cd logos-mcp
 
 # 2. Install dependencies
 npm install
 
 # 3. Optional: connect the live GitHub Stars button & repository links to your repo
-export NEXT_PUBLIC_GITHUB_REPO="<your-username>/logos-apps-mcp"
+export NEXT_PUBLIC_GITHUB_REPO="<your-username>/logos-mcp"
 
 # 4. Start the Next.js development server (http://localhost:3000)
 npm run dev

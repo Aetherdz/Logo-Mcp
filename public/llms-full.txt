@@ -6,9 +6,9 @@ Logos Apps MCP is a zero-dependency, token-optimized Model Context Protocol (MCP
 
 ### Claude Code
 ```bash
-claude mcp add logos-apps -- npx -y logos-apps-mcp
-claude mcp add --scope user logos-apps -- npx -y logos-apps-mcp
-claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
+claude mcp add logos -- npx -y logos-mcp
+claude mcp add --scope user logos -- npx -y logos-mcp
+claude mcp add --transport http logos https://YOUR-HOST/api/mcp
 ```
 
 ### OpenCode (`opencode.json`)
@@ -16,9 +16,9 @@ claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "logos-apps": {
+    "logos": {
       "type": "local",
-      "command": ["npx", "-y", "logos-apps-mcp"],
+      "command": ["npx", "-y", "logos-mcp"],
       "enabled": true
     }
   }
@@ -29,9 +29,9 @@ claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
 ```json
 {
   "mcpServers": {
-    "logos-apps": {
+    "logos": {
       "command": "npx",
-      "args": ["-y", "logos-apps-mcp"]
+      "args": ["-y", "logos-mcp"]
     }
   }
 }
@@ -39,8 +39,8 @@ claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
 
 ### Download Standalone `.tar.gz` Package
 ```bash
-curl -fSL https://YOUR-HOST/api/package -o logos-apps-mcp-1.0.0.tar.gz
-npm install -g ./logos-apps-mcp-1.0.0.tar.gz
+curl -fSL https://YOUR-HOST/api/package -o logos-mcp-1.1.0.tar.gz
+npm install -g ./logos-mcp-1.1.0.tar.gz
 ```
 
 ## Token-Efficiency Architecture
@@ -56,7 +56,7 @@ npm install -g ./logos-apps-mcp-1.0.0.tar.gz
 
 - `search_logos(query, category?, variant?, limit?)` -> Ranked TSV search across 15,019 logos (`limit <= 30`).
 - `list_categories()` -> TSV table of all 20 category keys, labels, and counts.
-- `browse_category(category, variant?, limit?, offset?)` -> Paginated comma-packed slugs.
+- `browse_category(category, variant?, page?, limit?)` -> Paginated comma-packed slugs.
 - `get_logo(slug, mode?, savePath?, maxBytes?)` -> `mode`: `"url"` (default), `"save"`, `"component"`, or `"svg"`.
 - `get_logos_batch(slugs, mode?, saveDir?)` -> Up to 25 slugs in `"url"` or `"save"` mode.
 
@@ -76,5 +76,5 @@ corp: 5641 | prod: 2943 | pay: 2428 | dev: 978 | cloud: 559 | fw: 498 | db: 276 
 - `POST /api/mcp` — Streamable HTTP JSON-RPC 2.0 MCP endpoint (`?metrics=1` adds token telemetry).
 - `GET /api/logos` — Query parameters: `q`, `category`, `variant`, `page`, `limit`.
 - `GET /api/logo/[slug]` — Allowlisted SVG proxy (`?minify=1`, `?format=json`).
-- `GET /api/package` — Streams `logos-apps-mcp-1.0.0.tar.gz` (`?manifest=1` returns file manifest).
+- `GET /api/package` — Streams `logos-mcp-1.1.0.tar.gz` (`?manifest=1` returns file manifest).
 - `GET /api/github-stars` — Live GitHub star and fork counts for the configured project repository (`NEXT_PUBLIC_GITHUB_REPO`).

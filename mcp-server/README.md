@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>logos-apps-mcp</h1>
+<h1>logos-mcp</h1>
 
 <p>
   <strong>Zero-dependency, token-optimized MCP server for 15,019 clean SVG logos across 20 categories.</strong><br />
@@ -30,9 +30,9 @@ A naive MCP server for an SVG logo repository drains your context window in four
 3. **Inline raw SVG XML dumps** — a single brand logo is often `4 KB – 40 KB`, burning `1,200 – 12,000+` tokens.
 4. **N sequential tool round-trips** — fetching 10 tech-stack or partner logos one by one multiplies latency and prompt tokens.
 
-`logos-apps-mcp` eliminates all four bottlenecks:
+`logos-mcp` eliminates all four bottlenecks:
 
-| Operation | Naive MCP Server | `logos-apps-mcp` | Token Reduction |
+| Operation | Naive MCP Server | `logos-mcp` | Token Reduction |
 | :--- | ---: | ---: | ---: |
 | Tool schema registration (`tools/list`) | ~2,380 tokens | **~330 tokens** | **-86%** |
 | Search 10 logos (`search_logos`) | ~520 tokens | **~58 tokens** | **-89%** |
@@ -49,13 +49,13 @@ A naive MCP server for an SVG logo repository drains your context window in four
 
 ```bash
 # Project-scoped local stdio (recommended — unlocks zero-context disk writes via mode="save")
-claude mcp add logos-apps -- npx -y logos-apps-mcp
+claude mcp add logos -- npx -y logos-mcp
 
 # User-global installation across all projects
-claude mcp add --scope user logos-apps -- npx -y logos-apps-mcp
+claude mcp add --scope user logos -- npx -y logos-mcp
 
 # Connect via remote Streamable HTTP transport
-claude mcp add --transport http logos-apps https://YOUR-HOST/api/mcp
+claude mcp add --transport http logos https://YOUR-HOST/api/mcp
 
 # Verify registration
 claude mcp list
@@ -69,9 +69,9 @@ Local `npx` stdio configuration:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "logos-apps": {
+    "logos": {
       "type": "local",
-      "command": ["npx", "-y", "logos-apps-mcp"],
+      "command": ["npx", "-y", "logos-mcp"],
       "enabled": true
     }
   }
@@ -84,7 +84,7 @@ Remote Streamable HTTP configuration:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "logos-apps": {
+    "logos": {
       "type": "remote",
       "url": "https://YOUR-HOST/api/mcp",
       "enabled": true
@@ -98,9 +98,9 @@ Remote Streamable HTTP configuration:
 ```json
 {
   "mcpServers": {
-    "logos-apps": {
+    "logos": {
       "command": "npx",
-      "args": ["-y", "logos-apps-mcp"]
+      "args": ["-y", "logos-mcp"]
     }
   }
 }
@@ -110,11 +110,11 @@ Remote Streamable HTTP configuration:
 
 ```bash
 # Install globally from npm
-npm install -g logos-apps-mcp
+npm install -g logos-mcp
 
 # Or install directly from a downloaded tarball
-curl -fSL https://YOUR-HOST/api/package -o logos-apps-mcp-1.0.0.tar.gz
-npm install -g ./logos-apps-mcp-1.0.0.tar.gz
+curl -fSL https://YOUR-HOST/api/package -o logos-mcp-1.1.0.tar.gz
+npm install -g ./logos-mcp-1.1.0.tar.gz
 ```
 
 ---
@@ -123,24 +123,24 @@ npm install -g ./logos-apps-mcp-1.0.0.tar.gz
 
 ```bash
 # Default: stdio MCP server (used by Claude Code, OpenCode, Cursor)
-npx -y logos-apps-mcp
+npx -y logos-mcp
 
 # Start a local Streamable HTTP MCP server on port 3333
-npx -y logos-apps-mcp --http 3333
+npx -y logos-mcp --http 3333
 
 # Print ready-to-paste Claude Code, OpenCode, and Cursor configs
-npx -y logos-apps-mcp --print-config
+npx -y logos-mcp --print-config
 
 # Show help or package version
-npx -y logos-apps-mcp --help
-npx -y logos-apps-mcp --version
+npx -y logos-mcp --help
+npx -y logos-mcp --version
 ```
 
 ---
 
 ## MCP Tools Reference (`2025-03-26`)
 
-All search and browse tools run locally against a bundled **191.6 KB** pre-indexed catalog (`data/catalog.json`) covering **15,019** SVG logos (**13,073** icons, **1,946** wordmarks) across **20** categories in `<2ms` with zero network calls. Individual SVGs are fetched on demand from the CDN/asset store and cached locally in `~/.cache/logos-apps-mcp`.
+All search and browse tools run locally against a bundled **191.6 KB** pre-indexed catalog (`data/catalog.json`) covering **15,019** SVG logos (**13,073** icons, **1,946** wordmarks) across **20** categories in `<2ms` with zero network calls. Individual SVGs are fetched on demand from the CDN/asset store and cached locally in `~/.cache/logos-mcp`.
 
 ### 1. `search_logos`
 Ranked exact, prefix, substring, and normalized search across all 15,019 logos.

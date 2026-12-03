@@ -60,7 +60,7 @@ export async function GET() {
       signal: controller.signal,
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'logos-apps-mcp-web/1.0',
+        'User-Agent': 'logos-mcp-web/1.0',
       },
       cache: 'no-store',
     });

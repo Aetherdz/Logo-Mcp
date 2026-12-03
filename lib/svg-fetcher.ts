@@ -63,7 +63,7 @@ export async function fetchVerifiedSvg(slug: string): Promise<{ slug: string; sv
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'logos-apps-mcp/1.0.0' },
+      headers: { 'User-Agent': 'logos-mcp/1.1.0' },
     });
     if (!res.ok) return null;
     const text = await res.text();

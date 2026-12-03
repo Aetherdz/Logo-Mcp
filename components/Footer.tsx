@@ -8,7 +8,7 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
     <footer className="bg-white">
       <div className="max-w-[1280px] mx-auto border-x border-zinc-200/80 px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
-          <p className="font-display text-sm font-semibold text-zinc-950">logos-apps MCP</p>
+          <p className="font-display text-sm font-semibold text-zinc-950">logos MCP</p>
           <p className="text-xs text-zinc-500 mt-1 max-w-lg leading-relaxed">
             Zero-dependency, token-optimized MCP server indexing 15,019 SVG logos. Released under the MIT license; individual brand logos remain trademarks of their respective owners.
           </p>
@@ -41,7 +41,7 @@ export default function Footer({ projectRepo, projectRepoUrl }: FooterProps) {
           </a>
           <a
             href="/api/package"
-            download="logos-apps-mcp-1.0.0.tar.gz"
+            download="logos-mcp-1.1.0.tar.gz"
             className="hover:text-zinc-950 transition-colors whitespace-nowrap"
           >
             Download npx Tarball

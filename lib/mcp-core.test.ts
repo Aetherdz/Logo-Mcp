@@ -158,8 +158,8 @@ test('SEO/GEO structured data graph includes all schema types, escapes HTML, and
   assert.equal(formatStarCount(-5), '0');
 
   assert.equal(resolveProjectRepo(''), null);
-  assert.equal(resolveProjectRepo('https://github.com/my-user/logos-apps-mcp.git'), 'my-user/logos-apps-mcp');
-  assert.equal(resolveProjectRepoUrl('my-user/logos-apps-mcp'), 'https://github.com/my-user/logos-apps-mcp');
+  assert.equal(resolveProjectRepo('https://github.com/my-user/logos-mcp.git'), 'my-user/logos-mcp');
+  assert.equal(resolveProjectRepoUrl('my-user/logos-mcp'), 'https://github.com/my-user/logos-mcp');
   assert.equal(resolveProjectRepo('invalid repo name'), null);
   assert.ok(!JSON.stringify(graph).includes('ln-dev7'));
 });

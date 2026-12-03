@@ -1,17 +1,21 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const pkg = require('../package.json');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(__dirname, '../data/catalog.json');
 const RAW_BASE = 'https://raw.githubusercontent.com/ln-dev7/logos-apps/master/logos';
 const CDN_BASE = 'https://cdn.jsdelivr.net/gh/ln-dev7/logos-apps@master/logos';
-const CACHE_DIR = path.join(os.homedir(), '.cache', 'logos-apps-mcp');
+const CACHE_DIR = path.join(os.homedir(), '.cache', 'logos-mcp');
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9._-]{0,120}$/;
 
 export const PROTOCOL_VERSION = '2025-03-26';
-export const SERVER_INFO = { name: 'logos-apps-mcp', version: '1.0.0' };
+export const SERVER_INFO = { name: pkg.name, version: pkg.version };
 
 export const TOOLS = [
   {
@@ -80,10 +84,14 @@ export const TOOLS = [
   },
 ];
 
-let indexState = null;
+let indexPromise = null;
 
 export async function loadIndex() {
-  if (indexState) return indexState;
+  if (!indexPromise) indexPromise = buildIndex();
+  return indexPromise;
+}
+
+async function buildIndex() {
   const raw = await fs.readFile(CATALOG_PATH, 'utf8');
   const catalog = JSON.parse(raw);
   const slugMap = new Map();
@@ -110,8 +118,7 @@ export async function loadIndex() {
     catMap.set(cat.k, { meta: cat, entries });
   }
 
-  indexState = { catalog, slugMap, catMap, all };
-  return indexState;
+  return { catalog, slugMap, catMap, all };
 }
 
 export function minifySvg(rawSvg) {
@@ -156,6 +163,26 @@ function scoreMatch(slug, q, tokens) {
   return 0;
 }
 
+async function fetchSvgFrom(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': `${SERVER_INFO.name}/${SERVER_INFO.version}`,
+        Accept: 'image/svg+xml,text/plain;q=0.9,*/*;q=0.8',
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    if (!text.includes('<svg')) throw new Error('Invalid SVG response');
+    return text;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchSvg(entry) {
   const cachedFile = path.join(CACHE_DIR, `${entry.slug}.svg`);
   try {
@@ -165,22 +192,21 @@ async function fetchSvg(entry) {
     // Cache miss
   }
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const res = await fetch(entry.rawUrl, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'logos-apps-mcp/1.0.0' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
-    if (!text.includes('<svg')) throw new Error('Invalid SVG response');
-    await fs.mkdir(CACHE_DIR, { recursive: true });
-    await fs.writeFile(cachedFile, text, 'utf8').catch(() => {});
-    return text;
-  } finally {
-    clearTimeout(timer);
+  let lastError;
+  // GitHub raw is canonical; jsDelivr is a fast mirror when GitHub rate-limits
+  // or is unreachable. Both are pinned to the same upstream repository.
+  for (const url of [entry.rawUrl, entry.cdnUrl]) {
+    try {
+      const text = await fetchSvgFrom(url);
+      await fs.mkdir(CACHE_DIR, { recursive: true });
+      await fs.writeFile(cachedFile, text, 'utf8').catch(() => {});
+      return text;
+    } catch (error) {
+      lastError = error;
+    }
   }
+
+  throw new Error(`Unable to fetch ${entry.slug}.svg (${lastError?.message ?? 'unknown error'})`);
 }
 
 function resolveSafeWorkspacePath(workspaceRoot, relativeTarget) {
